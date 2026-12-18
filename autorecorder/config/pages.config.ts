@@ -1,7 +1,7 @@
 /**
  * One entry per tested doc page of https://docs.copilotkit.ai/google-adk-js, in the order the clips
  * are numbered. docUrl, demoUrl and the filename are derived from project.config.ts.
- * The quickstart is defined here; the other pages live in pages-a.ts, pages-b.ts and pages-c.ts.
+ * The quickstart is defined here; the other pages live in pages-a.ts to pages-d.ts.
  *
  * Every demo route is served from the root of the app (demoSuffix is ''): each doc page has its own route.
  *
@@ -12,6 +12,7 @@ import { definePages } from '../core/types';
 import { PAGES_A } from './pages-a';
 import { PAGES_B } from './pages-b';
 import { PAGES_C } from './pages-c';
+import { PAGES_D } from './pages-d';
 
 /** Registered but not recorded, with the reason printed on every run. */
 export const SKIP_RECORDING: Record<string, string> = {};
@@ -32,4 +33,5 @@ export const PAGES = definePages([
   ...PAGES_A,
   ...PAGES_B,
   ...PAGES_C,
+  ...PAGES_D,
 ]);

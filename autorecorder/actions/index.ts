@@ -7,25 +7,19 @@ import { runStandardAction } from '../core/actions';
 import { type Page } from 'playwright';
 
 import { waitForPageReady } from '../core/page-ready';
-import {
-  runA2uiDynamicAction,
-  runAgentTriggerAction,
-  runChatControlsAction,
-  runGenuiAction,
-    runHeadlessThreadsAction,
-  runKeyboardSendAction,
-  runOpenGenUiAction,
-  runPromptOrError,
-  runRenderingInAppAction,
-  runThreadsDrawerAction,
-  runVoiceMicAction,
-  SCRIPTED,
-} from './adk-js.actions';
+import { SCRIPTED } from './adk-js.actions';
 
-import { dashboardTake } from './dashboard.actions';
+import { ACTIONS_A } from './group-a.actions';
+import { ACTIONS_B } from './group-b.actions';
+import { ACTIONS_C } from './group-c.actions';
+import { ACTIONS_D } from './group-d.actions';
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
 export const ACTION_MAP: Record<string, PageActionHandler> = {
-  // Scripted takes (filled in per page) override the entries above.
+  ...ACTIONS_A,
+  ...ACTIONS_B,
+  ...ACTIONS_C,
+  ...ACTIONS_D,
+  // Scripted takes override the entries above.
   ...SCRIPTED,
 };
 
