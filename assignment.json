@@ -3,10 +3,19 @@
  "ui": "react",
  "repo": "copilotkit-google-adk-js-react",
  "docBase": "https://docs.copilotkit.ai/google-adk-js/",
- "versions": {},
+ "versions": {
+  "@copilotkit/react-core": "1.93.0",
+  "@copilotkit/runtime": "1.93.0",
+  "@copilotkit/a2ui-renderer": "1.93.0",
+  "@ag-ui/adk-js": "0.0.1",
+  "@ag-ui/client": "1.0.5",
+  "@google/adk": "2.7.0",
+  "next": "16.5.3",
+  "react": "19.3.1"
+ },
  "testedContext": {
-  "os": "Microsoft Windows 11 Pro",
-  "packageManager": "npm 12 (Node 26.7.0)"
+  "os": "Microsoft Windows 11 Home Single Language",
+  "packageManager": "npm 12 (Node 24.21.0)"
  },
  "pages": [
   {
@@ -17,10 +26,10 @@
    "child": false,
    "docPath": "quickstart",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -32,10 +41,10 @@
    "child": false,
    "docPath": "prebuilt-components/chat",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -47,10 +56,10 @@
    "child": false,
    "docPath": "prebuilt-components/sidebar",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -62,10 +71,10 @@
    "child": false,
    "docPath": "prebuilt-components/popup",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -77,10 +86,10 @@
    "child": false,
    "docPath": "prebuilt-components/chat-controls",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -93,10 +102,10 @@
    "docPath": "programmatic-control",
    "reachable": "in-content",
    "reachableVia": "custom-look-and-feel/headless-ui, shared-state",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -108,10 +117,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/css",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -123,10 +132,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/slots",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -138,10 +147,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/markdown",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -153,10 +162,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/headless-ui",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -168,10 +177,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/reasoning-messages",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -183,10 +192,10 @@
    "child": false,
    "docPath": "multimodal-attachments",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -198,10 +207,10 @@
    "child": false,
    "docPath": "voice",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -213,10 +222,10 @@
    "child": false,
    "docPath": "generative-ui/reasoning",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -228,10 +237,10 @@
    "child": false,
    "docPath": "prebuilt-components/copilot-threads-drawer",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -243,10 +252,10 @@
    "child": false,
    "docPath": "headless-threads",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -258,10 +267,10 @@
    "child": false,
    "docPath": "frontend-tools",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -273,10 +282,10 @@
    "child": false,
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -288,10 +297,10 @@
    "child": false,
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -303,10 +312,10 @@
    "child": false,
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -318,10 +327,10 @@
    "child": false,
    "docPath": "generative-ui/components",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -333,10 +342,10 @@
    "child": false,
    "docPath": "generative-ui/components/surfaces",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -348,10 +357,10 @@
    "child": false,
    "docPath": "generative-ui/components/catalogs",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -363,10 +372,10 @@
    "child": false,
    "docPath": "generative-ui/components/standard-catalog",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -378,10 +387,10 @@
    "child": false,
    "docPath": "generative-ui/components/state-and-actions",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -393,10 +402,10 @@
    "child": false,
    "docPath": "generative-ui/components/theming",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -408,10 +417,10 @@
    "child": false,
    "docPath": "generative-ui/components/transports",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -423,10 +432,10 @@
    "child": false,
    "docPath": "generative-ui/components/markdown-mode",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -438,10 +447,10 @@
    "child": false,
    "docPath": "generative-ui/components/from-a2ui",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -453,10 +462,10 @@
    "child": false,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -468,10 +477,10 @@
    "child": false,
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -483,10 +492,10 @@
    "child": false,
    "docPath": "generative-ui/a2ui/fixed-schema",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -499,10 +508,10 @@
    "docPath": "generative-ui/a2ui/styling",
    "reachable": "in-content",
    "reachableVia": "generative-ui/a2ui",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -515,10 +524,10 @@
    "docPath": "generative-ui/a2ui/advanced",
    "reachable": "in-content",
    "reachableVia": "generative-ui/a2ui/fixed-schema",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -530,10 +539,10 @@
    "child": false,
    "docPath": "generative-ui/json-render",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -545,10 +554,10 @@
    "child": false,
    "docPath": "generative-ui/hashbrown",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -560,10 +569,10 @@
    "child": false,
    "docPath": "generative-ui/mcp-apps",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -575,10 +584,10 @@
    "child": false,
    "docPath": "generative-ui/open-generative-ui",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -590,10 +599,10 @@
    "child": false,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -605,10 +614,10 @@
    "child": false,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -620,10 +629,10 @@
    "child": false,
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -635,10 +644,10 @@
    "child": false,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -650,10 +659,10 @@
    "child": false,
    "docPath": "human-in-the-loop",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -665,10 +674,10 @@
    "child": false,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -680,10 +689,10 @@
    "child": false,
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -695,10 +704,10 @@
    "child": false,
    "docPath": "human-in-the-loop/governed-actions",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -710,10 +719,10 @@
    "child": false,
    "docPath": "webmcp",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   },
@@ -725,10 +734,10 @@
    "child": false,
    "docPath": "multi-agent/subagents",
    "reachable": "sidebar",
-   "status": "N/A",
+   "status": "✅",
    "findings": [],
    "notes": [
-    "Status pending: the team doc has no Google ADK JS section yet."
+    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
    ],
    "links": []
   }

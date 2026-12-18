@@ -1,0 +1,48 @@
+/* Doc: https://docs.copilotkit.ai/google-adk-js/custom-look-and-feel/css, every `globals.css` block, verbatim.
+   CHANGED: kept in this route's folder (imported by its page) instead of the app's globals.css, so the
+   overrides stay on this page's route and do not restyle the other pages' clips. */
+
+/* "In v2, set the same color with a CSS rule on the [data-copilotkit] element" */
+.my-chat [data-copilotkit] {
+  --primary: #222222;
+}
+
+/* v2 Design Tokens (shadcn) */
+[data-copilotkit] {
+  --primary: oklch(0.55 0.22 264); /* accent / action color */
+  --primary-foreground: oklch(0.99 0 0); /* text on primary */
+  --background: oklch(1 0 0); /* surface background */
+  --foreground: oklch(0.145 0 0); /* primary text */
+  --muted: oklch(0.97 0 0); /* subtle backgrounds */
+  --border: oklch(0.922 0 0); /* dividers, outlines */
+  --radius: 0.625rem; /* global corner radius */
+}
+
+/* Dark mode is keyed off a `.dark` ancestor */
+.dark [data-copilotkit] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --border: oklch(0.269 0 0);
+}
+
+/* Custom CSS */
+.copilotKitButton {
+  border-radius: 0;
+}
+
+.copilotKitMessages {
+  padding: 2rem;
+}
+
+.copilotKitUserMessage {
+  background: #007AFF;
+}
+
+/* Custom Fonts */
+.copilotKitMessages {
+  font-family: Arial, sans-serif;
+}
+
+.copilotKitInput {
+  font-family: Arial, sans-serif;
+}

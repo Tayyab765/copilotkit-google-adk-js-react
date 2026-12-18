@@ -5,8 +5,6 @@ import {
 } from "@copilotkit/runtime/v2";
 import { ADKJSAgent } from "@ag-ui/adk-js";
 import { Agent, InMemorySessionService } from "@google/adk";
-// CHANGED: the guide pages' agents (no doc step registers them with this runtime); see harness/agents.ts.
-import { harnessAgents } from "../../../../harness/agents";
 
 const agent = new Agent({
   name: "assistant",
@@ -23,7 +21,6 @@ const runtime = new CopilotRuntime({
       // ADK keeps sessions per user. Resolve the id from your own auth.
       userId: "demo_user",
     }),
-    ...harnessAgents, // CHANGED
   },
   intelligence: new CopilotKitIntelligence({
     apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,

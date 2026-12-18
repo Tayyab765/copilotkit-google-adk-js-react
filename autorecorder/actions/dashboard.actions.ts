@@ -1,5 +1,5 @@
 /**
- * JSON Render / Hashbrown (AG2 + React): the answer is rendered by the page's assistantMessage slot (no assistant
+ * JSON Render / Hashbrown (Google ADK JS + React): the answer is rendered by the page's assistantMessage slot (no assistant
  * bubble, no A2UI surface), so the standard reply check sees nothing. Wait for the dashboard parts the route
  * renders (data-testid metric-card / bar-chart / pie-chart / deal-card). Same take as deepagents/react.
  */
