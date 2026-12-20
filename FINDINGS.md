@@ -2,17 +2,50 @@
 
 Open doc defects for https://docs.copilotkit.ai/google-adk-js (React / Next.js; the ADK JS agents run inside the Next.js Copilot Runtime through `@ag-ui/adk-js` `ADKJSAgent`), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/a2ui-renderer` 1.93.0, `@ag-ui/adk-js` 0.0.1, `@ag-ui/client` 1.0.5, `@google/adk` 2.7.0, `next` 16.5.3, `react` 19.3.1 · model `gemini-3.8-flash` as the docs write it · Node 24.21, npm 12 · Microsoft Windows 11 Home Single Language · docs snapshot in `doc-snapshot/` (2026-12-18).
+Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/a2ui-renderer` 1.93.0, `@ag-ui/adk-js` 0.0.1, `@ag-ui/client` 1.0.5, `@google/adk` 2.7.0, `next` 16.5.3, `react` 19.3.1 · model `gemini-3.8-flash` as the docs write it · Node 24.21, npm 12 · Microsoft Windows 11 Home Single Language · docs snapshot in `doc-snapshot/` (2026-12-18, equal to the live docs on 2026-12-20).
 
-First test of this framework: every page starts ✅ by the owner's decision and is filmed; pages the owner's clip review marks failing get their entry here.
+Statuses from probes on 2026-12-20, with only each page's own code, its prose and QA-RULES §2 wiring in the harness (doc gaps are not filled). Pages whose doc code does not compile keep it verbatim in their route's `_doc/` folder, because in `next dev` one compile error breaks every route.
 
 ## Dev blockers (seen with `npm run dev` and normal use of the page)
 
-None logged yet.
+- **#2** Headless UI: every sample (minimal example, MessageList, per-role dispatch, tool-call composition, bubble chrome) is empty ("Not available for ADK JS yet"); there is no code to build. **Result:** the route renders nothing.
+- **#3** Reasoning Messages: the default and fully custom samples are empty ("Not available for ADK JS yet") and no step says how to make an ADK JS agent emit reasoning. **Result:** with the quickstart agent no reasoning card appears, so the header / content / render-prop slots never render.
+- **#4** Voice: "create a CopilotRuntime with a transcriptionService", but the service code, the API route and the page are empty ("Not available for ADK JS yet"). **Result:** `/info` reports `audioFileTranscriptionEnabled: false`, no mic button.
+- **#5** Reasoning: the `page.tsx` and `reasoning-block.tsx` tabs are empty ("Not available for ADK JS yet"); the published imports name `./reasoning-block`. **Error:** `Module not found: Can't resolve './reasoning-block'` (the route is kept in `_doc/`; in `next dev` this error breaks every route).
+- **#6** Headless Threads: the `server.ts` snippet calls `verifyAppSession(request)`, never defined or imported. **Error:** `ReferenceError: verifyAppSession is not defined` in `identifyUser` on every request (threads 500, run 500).
+- **#7** Components as Tools: "Pass the schema and your component to useComponent:" has no code and the `BarChart` component is never shown ("Not available for ADK JS yet"). **Result:** only `change_background` works; no chart can render.
+- **#8** JSON Render: "Copy catalog.ts and registry.tsx", never shown; `parseSpec` undefined; no agent or instruction for ADK JS ("Not available for ADK JS yet"). **Error:** `Module not found: Can't resolve './registry'` (kept in `_doc/`).
+- **#9** Hashbrown: only a 3-line renderer excerpt; `HashBrownDashboard`, `HashBrownRenderMessage` and the UI kit are never shown; no agent ("Not available for ADK JS yet"). **Error:** the excerpt does not compile (top-level `return`, `content` / `kit` undefined; kept in `_doc/`).
+- **#10** MCP Apps: the only runtime code is `BuiltInAgent` (wrong framework); "Add your MCP server to mcpApps.servers" has no code ("Not available for ADK JS yet"). **Result:** no reply rendered on every probe run.
+- **#11** Open Generative UI: "Enable it in the runtime" and "Drop <CopilotChat />" are empty ("Not available for ADK JS yet"); the `openGenerativeUI` value shape must be guessed. **Result:** no generated UI (iframe) on any run.
+- **#12** Render agent state in your app: no ADK JS backend writes agent state and the page never shows where `toggleItem` is called. **Result:** the agent cannot add a task; the try-it flow cannot be followed.
+- **#13** State Streaming: no code at all ("Not available for ADK JS yet") and no ADK JS mechanism for streaming state is named. **Result:** `agent.state.document` is never written; nothing streams.
+- **#14** useInterrupt: the run ends with nothing rendered on every probe run (4 runs, 2026-12-20); the `AskCard` / `ApproveCard` / `RequestAccessCard` / `lookupUserDepartment` snippets use pieces defined nowhere.
+- **#15** Governed Actions: the only agent code is a Python LangGraph tool (no ADK JS backend). **Result:** no approval card and no reply on every probe run.
+- **#16** WebMCP: `searchOrders` is called in both the `useFrontendTool` and the `CopilotKitCore` snippets and never defined. **Result:** the tool call throws `ReferenceError: searchOrders is not defined`; no reply rendered.
+- **#17** Sub-agents: the supervisor calls `research_agent`, the run ends and no reply or delegation reaches the UI on every probe run (4 runs, 2026-12-20).
+- **#18** Slots: the welcome-screen / assistant-message / disclaimer demo code is empty ("Not available for ADK JS yet"); with the page's own slot snippets the agent's reply never renders (4 runs, 2026-12-20: no assistant message within 90 s).
+- **#19** Generative UI components: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, "no renderer is registered", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode.
+- **#20** Surfaces: `FeaturedProducts` uses `Product` and `ProductRow`, never defined. **Error:** `ReferenceError: ProductRow is not defined` (route 500).
+- **#21** State and actions: `Cart` and the `cart` passed to `CartState` / `CartActions` are never defined; `shopUI` is shown in two conflicting blocks. **Error:** `TypeError: Cannot read properties of undefined (reading 'items')` (route 500).
+- **#22** Adopt from A2UI: the "After" catalog references `Airport` and `Arrow` renderers that are never shown. **Error:** `ReferenceError: Airport is not defined` (route 500).
+- **#23** A2UI: the recommended `myCatalog` setup has no code; the operation helpers are Python only. **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` on every run. Same on A2UI Styling and A2UI Advanced.
+- **#24** A2UI Dynamic Schema: every step is empty ("Not available for ADK JS yet"): no definitions, renderers, catalog, provider or agent. **Error:** `ReferenceError: catalog is not defined` (route 500).
+- **#25** A2UI Fixed Schema: catalog, definitions, renderers and the agent's `display_flight` tool are not shown ("Not available for ADK JS yet"). **Error:** `Module not found: Can't resolve './a2ui/catalog'` (kept in `_doc/`).
 
 ## Minor notes
 
-- With `cacheComponents` (the `create-next-app` default), `CopilotKitProvider` logs ``Next.js encountered the unstable value `require('node:crypto').randomUUID()` `` on every route; the dev "N Issues" badge is turned off (`devIndicators: false`, marked HARNESS).
+- **#1** With `cacheComponents` (the `create-next-app` default), `CopilotKitProvider` logs ``Next.js encountered the unstable value `require('node:crypto').randomUUID()` `` on every route; the dev "N Issues" badge is turned off (`devIndicators: false`, marked HARNESS).
+- **#26** CopilotChat: "Code example" is empty ("Not available for ADK JS yet"); the `useAgenticChatSuggestions` hook it names is never shown.
+- **#27** CopilotSidebar: "Configuring the sidebar" is empty ("Not available for ADK JS yet"); `<MainContent />` and `<Suggestions />` are never shown.
+- **#28** CopilotPopup: the example it describes (open by default, `labels` placeholder) is not shown ("Not available for ADK JS yet"); `<MainContent />` / `<Suggestions />` never shown.
+- **#29** Open, close, and feedback: the feedback snippet calls `analytics.track`, never defined (`ReferenceError: analytics is not defined` on a thumbs click).
+- **#30** Programmatic Control: `AgentTrigger` is shown but not where to mount it; the "resolve an interrupt from a button" sample is empty ("Not available for ADK JS yet").
+- **#31** CSS: the page's own demo code (scoped `theme.css`, its import, the overrides, the user-bubble block) is empty ("Not available for ADK JS yet").
+- **#32** Frontend Tools: the demo page fragments are empty ("Not available for ADK JS yet").
+- **#33** State Rendering: no page is shown that mounts `NotesPanel` next to a chat.
+- **#34** Shared State: the "Writing agent state" snippet is a fragment (`agent` and `newLanguage` undefined, no component).
+- **#35** Headless Interrupts: "Subscribe to the interrupt yourself" calls `useHeadlessInterrupt`, which the page never shows.
 
 ## Build-only (`next build` / `tsc`)
 

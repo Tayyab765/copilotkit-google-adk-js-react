@@ -66,7 +66,7 @@ export const ACTIONS_C: Record<string, PageActionHandler> = {
   'shared-state': scripted([
     { click: 'Make it playful', holdMs: 2000 },
     { prompt: 'Please remember that I love hiking and that my favourite colour is green.' },
-    { waitSel: 'aside li', why: 'The NotesPanel never listed a note written by set_notes', timeoutMs: 120000 },
+    { waitSel: 'main li', why: 'The NotesPanel never listed a note written by set_notes', timeoutMs: 120000 },
     { holdMs: 6000 },
   ]),
   // Render agent state in your app: the canvas renders the initial state, the agent adds a task, the
@@ -97,10 +97,10 @@ export const ACTIONS_C: Record<string, PageActionHandler> = {
   // Headless interrupts: no chat. "Book call" starts the run, the slot buttons replace it while the
   // agent waits, a slot resumes the run and the "Book call" button comes back.
   'headless-interrupts': scripted([
-    { clickSel: 'main button:has-text("Book call")', holdMs: 1000 },
+    { clickSel: 'button:has-text("Book call")', holdMs: 1000 },
     { waitSel: 'button:has-text("Tue 3 PM")', why: 'The headless interrupt slot buttons never appeared', timeoutMs: 120000 },
     { clickSel: 'button:has-text("Tue 3 PM")', holdMs: 2000 },
-    { waitSel: 'main button:has-text("Book call")', why: 'The run never resumed (Book call button did not come back)', timeoutMs: 120000 },
+    { waitSel: 'button:has-text("Book call")', why: 'The run never resumed (Book call button did not come back)', timeoutMs: 120000 },
     { holdMs: 8000 },
   ]),
   // Governed actions (useHumanInTheLoop path): the approval card shows tool, reference and arguments;
@@ -115,7 +115,7 @@ export const ACTIONS_C: Record<string, PageActionHandler> = {
   // Sub-agents: the delegation log lists each sub-agent call as the supervisor delegates.
   subagents: scripted([
     { prompt: 'Write a short paragraph about why cats are great.' },
-    { waitSel: '[data-testid="delegation-log"] li', why: 'The delegation log never listed a sub-agent call', timeoutMs: 180000 },
+    { waitSel: 'main li', why: 'The delegation log never listed a sub-agent call', timeoutMs: 180000 },
     { holdMs: 10000 },
   ]),
 };

@@ -1,20 +1,6 @@
-"use client";
-// Doc: generative-ui/a2ui/fixed-schema, step 5 "Pass the catalog to the provider", app/page.tsx, verbatim
-// except the CHANGED lines.
-// ADDED: the component, the CopilotKit import and the chat around the snippet (the page shows only the provider).
-import { CopilotKit } from "@copilotkit/react-core/v2"; // ADDED
-import { catalog } from "./a2ui/catalog";
-import { Chat } from "./chat"; // ADDED
-
-export default function Page() { // ADDED
-  const children = <div style={{ height: "100vh" }}><Chat /></div>; // ADDED
-  return ( // ADDED
-<CopilotKit
-  runtimeUrl="/api/copilotkit-a2ui-fixed" // CHANGED: doc "/api/copilotkit"
-  agent="a2ui-fixed-schema" // CHANGED: the doc runtime's agent id (the provider snippet names none)
-  a2ui={{ catalog }}
->
-  {children}
-</CopilotKit>
-  ); // ADDED
-} // ADDED
+// CHANGED: this page's doc code does not compile as published (see FINDINGS.md), and in `next dev` one
+// compile error breaks every route of the app. The doc's code, verbatim, is in ./_doc/ (not routed, not
+// built); this stub keeps the other pages reachable. The page is ❌ and is not filmed.
+export default function Page() {
+  return <p>Not buildable from the doc as published: see _doc/ and FINDINGS.md.</p>;
+}

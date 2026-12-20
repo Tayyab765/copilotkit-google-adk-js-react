@@ -10,9 +10,7 @@ export default function HitlPage() { // ADDED
     // CHANGED: this page's runtime (app/api/copilotkit-human-in-the-loop), agent id from the quickstart
     <CopilotKit runtimeUrl="/api/copilotkit-human-in-the-loop" agent="my_agent" useSingleEndpoint={false}>
       <BookCallTool />
-      <div style={{ height: "100vh" }}> {/* ADDED */}
-        <CopilotChat /> {/* ADDED */}
-      </div>
+      <CopilotChat /> {/* ADDED: the page names <CopilotChat> as where the element renders */}
     </CopilotKit>
   );
 }

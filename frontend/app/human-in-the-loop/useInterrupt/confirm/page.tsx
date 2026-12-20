@@ -9,9 +9,7 @@ export default function ToolApprovalPage() { // ADDED
     // CHANGED: this page's runtime (file_manager agent), agent id from the quickstart
     <CopilotKit runtimeUrl="/api/copilotkit-human-in-the-loop-confirm" agent="my_agent" useSingleEndpoint={false}>
       <ToolApproval />
-      <div style={{ height: "100vh" }}> {/* ADDED */}
-        <CopilotChat /> {/* ADDED */}
-      </div>
+      <CopilotChat /> {/* ADDED: the page names <CopilotChat> as where the element renders */}
     </CopilotKit>
   );
 }

@@ -28,9 +28,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -42,10 +40,8 @@
    "docPath": "prebuilt-components/chat",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [26],
+   "notes": [],
    "links": []
   },
   {
@@ -57,10 +53,8 @@
    "docPath": "prebuilt-components/sidebar",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [27],
+   "notes": [],
    "links": []
   },
   {
@@ -72,10 +66,8 @@
    "docPath": "prebuilt-components/popup",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [28],
+   "notes": [],
    "links": []
   },
   {
@@ -87,10 +79,8 @@
    "docPath": "prebuilt-components/chat-controls",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [29],
+   "notes": [],
    "links": []
   },
   {
@@ -103,10 +93,8 @@
    "reachable": "in-content",
    "reachableVia": "custom-look-and-feel/headless-ui, shared-state",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [30],
+   "notes": [],
    "links": []
   },
   {
@@ -118,10 +106,8 @@
    "docPath": "custom-look-and-feel/css",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [31],
+   "notes": [],
    "links": []
   },
   {
@@ -132,10 +118,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/slots",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [18],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the welcome-screen / assistant-message / disclaimer demo code is empty (\"Not available for ADK JS yet\"); with the page's own slot snippets the agent's reply never renders (4 runs, 2026-12-20: no assistant message within 90 s)"
    ],
    "links": []
   },
@@ -149,9 +135,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -162,10 +146,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/headless-ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [2],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: every sample (minimal example, MessageList, per-role dispatch, tool-call composition, bubble chrome) is empty (\"Not available for ADK JS yet\"); there is no code to build"
    ],
    "links": []
   },
@@ -177,10 +161,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/reasoning-messages",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [3],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the default and fully custom samples are empty (\"Not available for ADK JS yet\") and no step says how to make an ADK JS agent emit reasoning"
    ],
    "links": []
   },
@@ -194,9 +178,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -207,10 +189,10 @@
    "child": false,
    "docPath": "voice",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [4],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: \"create a CopilotRuntime with a transcriptionService\", but the service code, the API route and the page are empty (\"Not available for ADK JS yet\")"
    ],
    "links": []
   },
@@ -222,10 +204,10 @@
    "child": false,
    "docPath": "generative-ui/reasoning",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [5],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the `page.tsx` and `reasoning-block.tsx` tabs are empty (\"Not available for ADK JS yet\"); the published imports name `./reasoning-block`"
    ],
    "links": []
   },
@@ -239,9 +221,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -252,10 +232,10 @@
    "child": false,
    "docPath": "headless-threads",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [6],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the `server.ts` snippet calls `verifyAppSession(request)`, never defined or imported"
    ],
    "links": []
   },
@@ -268,10 +248,8 @@
    "docPath": "frontend-tools",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [32],
+   "notes": [],
    "links": []
   },
   {
@@ -282,10 +260,10 @@
    "child": false,
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [7],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: \"Pass the schema and your component to useComponent:\" has no code and the `BarChart` component is never shown (\"Not available for ADK JS yet\")"
    ],
    "links": []
   },
@@ -299,9 +277,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -313,10 +289,8 @@
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [33],
+   "notes": [],
    "links": []
   },
   {
@@ -327,10 +301,10 @@
    "child": false,
    "docPath": "generative-ui/components",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [19],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -342,10 +316,10 @@
    "child": false,
    "docPath": "generative-ui/components/surfaces",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [20],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: `FeaturedProducts` uses `Product` and `ProductRow`, never defined"
    ],
    "links": []
   },
@@ -357,10 +331,10 @@
    "child": false,
    "docPath": "generative-ui/components/catalogs",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [19],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -372,10 +346,10 @@
    "child": false,
    "docPath": "generative-ui/components/standard-catalog",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [19],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -387,10 +361,10 @@
    "child": false,
    "docPath": "generative-ui/components/state-and-actions",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [21],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: `Cart` and the `cart` passed to `CartState` / `CartActions` are never defined; `shopUI` is shown in two conflicting blocks"
    ],
    "links": []
   },
@@ -402,10 +376,10 @@
    "child": false,
    "docPath": "generative-ui/components/theming",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [19],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -417,10 +391,10 @@
    "child": false,
    "docPath": "generative-ui/components/transports",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [19],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -432,10 +406,10 @@
    "child": false,
    "docPath": "generative-ui/components/markdown-mode",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [19],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -447,10 +421,10 @@
    "child": false,
    "docPath": "generative-ui/components/from-a2ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [22],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the \"After\" catalog references `Airport` and `Arrow` renderers that are never shown"
    ],
    "links": []
   },
@@ -462,10 +436,10 @@
    "child": false,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [23],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the recommended `myCatalog` setup has no code; the operation helpers are Python only"
    ],
    "links": []
   },
@@ -477,10 +451,10 @@
    "child": false,
    "docPath": "generative-ui/a2ui/dynamic-schema",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [24],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: every step is empty (\"Not available for ADK JS yet\"): no definitions, renderers, catalog, provider or agent"
    ],
    "links": []
   },
@@ -492,10 +466,10 @@
    "child": false,
    "docPath": "generative-ui/a2ui/fixed-schema",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [25],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: catalog, definitions, renderers and the agent's `display_flight` tool are not shown (\"Not available for ADK JS yet\")"
    ],
    "links": []
   },
@@ -508,10 +482,10 @@
    "docPath": "generative-ui/a2ui/styling",
    "reachable": "in-content",
    "reachableVia": "generative-ui/a2ui",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [23],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the recommended `myCatalog` setup has no code; the operation helpers are Python only"
    ],
    "links": []
   },
@@ -524,10 +498,10 @@
    "docPath": "generative-ui/a2ui/advanced",
    "reachable": "in-content",
    "reachableVia": "generative-ui/a2ui/fixed-schema",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [23],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the recommended `myCatalog` setup has no code; the operation helpers are Python only"
    ],
    "links": []
   },
@@ -539,10 +513,10 @@
    "child": false,
    "docPath": "generative-ui/json-render",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [8],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: \"Copy catalog.ts and registry.tsx\", never shown; `parseSpec` undefined; no agent or instruction for ADK JS (\"Not available for ADK JS yet\")"
    ],
    "links": []
   },
@@ -554,10 +528,10 @@
    "child": false,
    "docPath": "generative-ui/hashbrown",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [9],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: only a 3-line renderer excerpt; `HashBrownDashboard`, `HashBrownRenderMessage` and the UI kit are never shown; no agent (\"Not available for ADK JS yet\")"
    ],
    "links": []
   },
@@ -569,10 +543,10 @@
    "child": false,
    "docPath": "generative-ui/mcp-apps",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [10],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the only runtime code is `BuiltInAgent` (wrong framework); \"Add your MCP server to mcpApps.servers\" has no code (\"Not available for ADK JS yet\")"
    ],
    "links": []
   },
@@ -584,10 +558,10 @@
    "child": false,
    "docPath": "generative-ui/open-generative-ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [11],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: \"Enable it in the runtime\" and \"Drop <CopilotChat />\" are empty (\"Not available for ADK JS yet\"); the `openGenerativeUI` value shape must be guessed"
    ],
    "links": []
   },
@@ -600,10 +574,8 @@
    "docPath": "shared-state",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [34],
+   "notes": [],
    "links": []
   },
   {
@@ -614,10 +586,10 @@
    "child": false,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [12],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: no ADK JS backend writes agent state and the page never shows where `toggleItem` is called"
    ],
    "links": []
   },
@@ -629,10 +601,10 @@
    "child": false,
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [13],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: no code at all (\"Not available for ADK JS yet\") and no ADK JS mechanism for streaming state is named"
    ],
    "links": []
   },
@@ -646,9 +618,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -661,9 +631,7 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -674,10 +642,10 @@
    "child": false,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [14],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the run ends with nothing rendered on every probe run (4 runs, 2026-12-20); the `AskCard` / `ApproveCard` / `RequestAccessCard` / `lookupUserDepartment` snippets use pieces defined nowhere"
    ],
    "links": []
   },
@@ -690,10 +658,8 @@
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
-   ],
+   "findings": [35],
+   "notes": [],
    "links": []
   },
   {
@@ -704,10 +670,10 @@
    "child": false,
    "docPath": "human-in-the-loop/governed-actions",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [15],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the only agent code is a Python LangGraph tool (no ADK JS backend)"
    ],
    "links": []
   },
@@ -719,10 +685,10 @@
    "child": false,
    "docPath": "webmcp",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [16],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: `searchOrders` is called in both the `useFrontendTool` and the `CopilotKitCore` snippets and never defined"
    ],
    "links": []
   },
@@ -734,10 +700,10 @@
    "child": false,
    "docPath": "multi-agent/subagents",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [17],
    "notes": [
-    "First test of Google ADK JS: set ✅ by the owner (no team-doc section yet); the owner's clip review decides."
+    "Issue: the supervisor calls `research_agent`, the run ends and no reply or delegation reaches the UI on every probe run (4 runs, 2026-12-20)"
    ],
    "links": []
   }

@@ -1,13 +1,6 @@
-// ADDED: route for https://docs.copilotkit.ai/google-adk-js/generative-ui/json-render (the page shows no page or
-// provider). The page's chat, full height; the provider is this route's layout.tsx.
-"use client";
-
-import { Chat } from "./chat";
-
-export default function JsonRenderRoute() {
-  return (
-    <div style={{ height: "100vh" }}>
-      <Chat />
-    </div>
-  );
+// CHANGED: this page's doc code does not compile as published (see FINDINGS.md), and in `next dev` one
+// compile error breaks every route of the app. The doc's code, verbatim, is in ./_doc/ (not routed, not
+// built); this stub keeps the other pages reachable. The page is ❌ and is not filmed.
+export default function Page() {
+  return <p>Not buildable from the doc as published: see _doc/ and FINDINGS.md.</p>;
 }

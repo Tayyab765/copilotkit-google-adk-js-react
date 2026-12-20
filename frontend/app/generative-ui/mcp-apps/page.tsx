@@ -6,9 +6,5 @@
 import { CopilotChat } from "@copilotkit/react-core/v2";
 
 export default function McpAppsPage() {
-  return (
-    <div style={{ height: "100vh" }}>
-      <CopilotChat />
-    </div>
-  );
+  return <CopilotChat />;
 }

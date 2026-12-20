@@ -1,7 +1,6 @@
 "use client"; // ADDED: Next.js route rendering client components
-// Doc: https://docs.copilotkit.ai/google-adk-js/custom-look-and-feel/markdown ("Restyle individual HTML tags", page.tsx), verbatim.
+// Doc: https://docs.copilotkit.ai/google-adk-js/custom-look-and-feel/markdown ("Restyle individual HTML tags", page.tsx), verbatim. The `my-link` / `my-heading` classes are never styled on the page (not built).
 import { CopilotChat } from "@copilotkit/react-core/v2";
-import "./my-markdown.css"; // ADDED: the page's `my-link` / `my-heading` classes are never defined; a visible style for them
 
 export function Chat() {
   return (

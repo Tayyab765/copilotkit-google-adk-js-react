@@ -1,17 +1,19 @@
 // Doc: generative-ui/a2ui/fixed-schema, step 6 "Turn off tool injection on the runtime",
 // app/api/copilotkit/route.ts, verbatim (the runtime block).
-// The page never defines `agent` and gives no ADK JS agent.
-// ADDED: `agent` = an ADK JS agent with the page's `display_flight` tool (app/a2ui-fixed-schema/_agent/agent.ts),
-// and the handler + exports (the page shows only the runtime).
+// The page never defines `agent` and gives no ADK JS agent or `display_flight` tool.
+// ADDED: `agent` = the quickstart's ADK JS agent, and the handler + exports (the page shows only the runtime).
 import { CopilotRuntime, createCopilotRuntimeHandler } from "@copilotkit/runtime/v2"; // ADDED
 import { ADKJSAgent } from "@ag-ui/adk-js"; // ADDED
-import { InMemorySessionService } from "@google/adk"; // ADDED
-import { flightAgent } from "../../../a2ui-fixed-schema/_agent/agent"; // ADDED
+import { Agent, InMemorySessionService } from "@google/adk"; // ADDED
 
-// ADDED
+// ADDED: the quickstart's agent and ADKJSAgent.
 const agent = new ADKJSAgent({
   appName: "demo_app",
-  agent: flightAgent,
+  agent: new Agent({
+    name: "assistant",
+    model: "gemini-3.8-flash",
+    instruction: "Be helpful and fun!",
+  }),
   sessionService: new InMemorySessionService(),
   userId: "demo_user",
 });

@@ -11,22 +11,22 @@ export const PAGES_A: PageDefinition[] = [
   {
     id: 'prebuilt-chat', name: 'Prebuilt Components - Chat', videoName: 'PrebuiltChat',
     docPath: 'prebuilt-components/chat', route: 'agentic-chat',
-    ideFile: 'frontend/app/agentic-chat/page.tsx', startLine: 1, endLine: 26,
-    extraTabs: [{ filePath: 'frontend/app/agentic-chat/suggestions.ts', startLine: 1, endLine: 16 }, rt('prebuilt-chat')],
+    ideFile: 'frontend/app/agentic-chat/page.tsx', startLine: 1, endLine: 15,
+    extraTabs: [rt('prebuilt-chat', 46)],
     prompt: 'Tell me a joke about developers.',
   },
   {
     id: 'prebuilt-sidebar', name: 'Prebuilt Components - Sidebar', videoName: 'PrebuiltSidebar',
     docPath: 'prebuilt-components/sidebar', route: 'prebuilt-sidebar',
-    ideFile: 'frontend/app/prebuilt-sidebar/page.tsx', startLine: 1, endLine: 19,
-    extraTabs: [{ filePath: 'frontend/app/prebuilt-sidebar/main-content.tsx', startLine: 1, endLine: 15 }, rt('prebuilt-sidebar')],
+    ideFile: 'frontend/app/prebuilt-sidebar/page.tsx', startLine: 1, endLine: 16,
+    extraTabs: [rt('prebuilt-sidebar', 46)],
     prompt: 'Say hi!',
   },
   {
     id: 'prebuilt-popup', name: 'Prebuilt Components - Popup', videoName: 'PrebuiltPopup',
     docPath: 'prebuilt-components/popup', route: 'prebuilt-popup',
-    ideFile: 'frontend/app/prebuilt-popup/page.tsx', startLine: 1, endLine: 24,
-    extraTabs: [{ filePath: 'frontend/app/prebuilt-popup/main-content.tsx', startLine: 1, endLine: 15 }, rt('prebuilt-popup')],
+    ideFile: 'frontend/app/prebuilt-popup/page.tsx', startLine: 1, endLine: 16,
+    extraTabs: [rt('prebuilt-popup', 46)],
     prompt: 'Say hi from the popup!',
   },
   {
@@ -35,8 +35,8 @@ export const PAGES_A: PageDefinition[] = [
     docPath: 'prebuilt-components/chat-controls', route: 'prebuilt-components/chat-controls/open-state',
     ideFile: 'frontend/app/prebuilt-components/chat-controls/open-state/page.tsx', startLine: 1, endLine: 20,
     extraTabs: [
-      { filePath: 'frontend/app/prebuilt-components/chat-controls/programmatic/page.tsx', startLine: 1, endLine: 47 },
-      { filePath: 'frontend/app/prebuilt-components/chat-controls/feedback/page.tsx', startLine: 1, endLine: 32 },
+      { filePath: 'frontend/app/prebuilt-components/chat-controls/programmatic/page.tsx', startLine: 1, endLine: 45 },
+      { filePath: 'frontend/app/prebuilt-components/chat-controls/feedback/page.tsx', startLine: 1, endLine: 21 },
       { filePath: 'frontend/app/prebuilt-components/chat-controls/layout.tsx', startLine: 1, endLine: 11 },
     ],
     prompt: 'Give me a link to the React docs and a short heading.', // feedback route: the reply the thumbs rate
@@ -45,14 +45,14 @@ export const PAGES_A: PageDefinition[] = [
     id: 'programmatic-control', name: 'Programmatic Control', videoName: 'ProgrammaticControl',
     docPath: 'programmatic-control', route: 'programmatic-control',
     ideFile: 'frontend/app/programmatic-control/agent-trigger.tsx', startLine: 1, endLine: 39,
-    extraTabs: [rt('programmatic-control', 38), { filePath: 'frontend/app/programmatic-control/page.tsx', startLine: 1, endLine: 19 }],
+    extraTabs: [rt('programmatic-control', 38), { filePath: 'frontend/app/programmatic-control/page.tsx', startLine: 1, endLine: 21 }],
     prompt: 'Summarize the latest sales data', // the button's own message (runAgentTriggerAction clicks "Run agent")
   },
   {
     id: 'css', name: 'Custom Look and Feel - CSS', videoName: 'CSS',
     docPath: 'custom-look-and-feel/css', route: 'chat-customization-css',
     ideFile: 'frontend/app/chat-customization-css/globals.css', startLine: 1, endLine: 48,
-    extraTabs: [{ filePath: 'frontend/app/chat-customization-css/page.tsx', startLine: 1, endLine: 24 }, rt('css')],
+    extraTabs: [{ filePath: 'frontend/app/chat-customization-css/page.tsx', startLine: 1, endLine: 23 }, rt('css', 46)],
     prompt: 'Hi! In one sentence, what can you do?',
   },
   {
@@ -69,9 +69,8 @@ export const PAGES_A: PageDefinition[] = [
   {
     id: 'markdown', name: 'Custom Look and Feel - Markdown', videoName: 'Markdown',
     docPath: 'custom-look-and-feel/markdown', route: 'custom-look-and-feel/markdown/tags',
-    ideFile: 'frontend/app/custom-look-and-feel/markdown/tags/page.tsx', startLine: 1, endLine: 31,
+    ideFile: 'frontend/app/custom-look-and-feel/markdown/tags/page.tsx', startLine: 1, endLine: 30,
     extraTabs: [
-      { filePath: 'frontend/app/custom-look-and-feel/markdown/tags/my-markdown.css', startLine: 1, endLine: 14 },
       { filePath: 'frontend/app/custom-look-and-feel/markdown/classname/page.tsx', startLine: 1, endLine: 13 },
       { filePath: 'frontend/app/custom-look-and-feel/markdown/replace/page.tsx', startLine: 1, endLine: 15 },
     ],
@@ -80,8 +79,8 @@ export const PAGES_A: PageDefinition[] = [
   {
     id: 'headless-ui', name: 'Custom Look and Feel - Headless UI', videoName: 'HeadlessUI',
     docPath: 'custom-look-and-feel/headless-ui', route: 'headless-simple',
-    ideFile: 'frontend/app/headless-simple/page.tsx', startLine: 1, endLine: 83,
-    extraTabs: [rt('headless-ui')],
+    ideFile: 'frontend/app/headless-simple/page.tsx', startLine: 1, endLine: 14,
+    extraTabs: [rt('headless-ui', 46)],
     prompt: 'What is the capital of France? One sentence.',
   },
   {
@@ -91,7 +90,7 @@ export const PAGES_A: PageDefinition[] = [
     extraTabs: [
       { filePath: 'frontend/app/custom-look-and-feel/reasoning-messages/content/page.tsx', startLine: 1, endLine: 32 },
       { filePath: 'frontend/app/custom-look-and-feel/reasoning-messages/render-prop/page.tsx', startLine: 1, endLine: 30 },
-      rt('reasoning-messages', 50),
+      rt('reasoning-messages', 46),
     ],
     prompt: 'A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?',
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
@@ -100,15 +99,14 @@ export const PAGES_A: PageDefinition[] = [
     id: 'multimodal', name: 'Multimodal Attachments', videoName: 'Multimodal',
     docPath: 'multimodal-attachments', route: 'multimodal',
     ideFile: 'frontend/app/multimodal/page.tsx', startLine: 1, endLine: 19,
-    extraTabs: [rt('multimodal')],
+    extraTabs: [rt('multimodal', 46)],
     prompt: 'What is in this image?', // sent after attaching frontend/public/demo-files/sample.png (ACTIONS_A)
   },
   {
     id: 'voice', name: 'Voice', videoName: 'Voice',
     docPath: 'voice', route: 'voice',
-    ideFile: 'frontend/app/api/copilotkit-voice/[[...slug]]/route.ts', startLine: 1, endLine: 37,
+    ideFile: 'frontend/app/api/copilotkit-voice/[[...slug]]/route.ts', startLine: 1, endLine: 48,
     extraTabs: [
-      { filePath: 'frontend/app/voice/transcription-service.ts', startLine: 1, endLine: 18 },
       { filePath: 'frontend/app/voice/page.tsx', startLine: 1, endLine: 15 },
     ],
     // Spoken through the mic, not typed: assets/voice-prompt.wav is the take's fake mic.
@@ -119,8 +117,8 @@ export const PAGES_A: PageDefinition[] = [
   {
     id: 'reasoning', name: 'Generative UI - Reasoning', videoName: 'Reasoning',
     docPath: 'generative-ui/reasoning', route: 'reasoning',
-    ideFile: 'frontend/app/reasoning/page.tsx', startLine: 1, endLine: 21,
-    extraTabs: [{ filePath: 'frontend/app/reasoning/reasoning-block.tsx', startLine: 1, endLine: 42 }, rt('reasoning', 50)],
+    ideFile: 'frontend/app/reasoning/_doc/page.tsx', startLine: 1, endLine: 15,
+    extraTabs: [rt('reasoning', 46)],
     prompt: 'A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?',
     timeouts: { replyStartMs: 180000, replyStreamMs: 180000 },
   },
@@ -128,13 +126,13 @@ export const PAGES_A: PageDefinition[] = [
     id: 'prebuilt-components-copilot-threads-drawer', name: 'Prebuilt Components - Threads Drawer', videoName: 'ThreadsDrawer',
     docPath: 'prebuilt-components/copilot-threads-drawer', route: 'threads-drawer',
     ideFile: 'frontend/app/threads-drawer/page.tsx', startLine: 1, endLine: 22,
-    extraTabs: [rt('threads-drawer')],
+    extraTabs: [rt('threads-drawer', 46)],
     prompt: 'Say hi in five words.',
   },
   {
     id: 'headless-threads', name: 'Headless Threads', videoName: 'HeadlessThreads',
     docPath: 'headless-threads', route: 'headless-threads',
-    ideFile: 'frontend/app/api/copilotkit-headless-threads/[[...slug]]/route.ts', startLine: 1, endLine: 72,
+    ideFile: 'frontend/app/api/copilotkit-headless-threads/[[...slug]]/route.ts', startLine: 1, endLine: 62,
     extraTabs: [
       { filePath: 'frontend/app/headless-threads/ThreadSidebar.tsx', startLine: 1, endLine: 38 },
       { filePath: 'frontend/app/headless-threads/App.tsx', startLine: 1, endLine: 17 },

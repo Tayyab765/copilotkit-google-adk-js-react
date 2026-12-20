@@ -1,17 +1,6 @@
-// ADDED: route for https://docs.copilotkit.ai/google-adk-js/generative-ui/hashbrown (the page shows no page or
-// provider). Step 1, "Wrap the chat in HashBrownDashboard", around the page's chat; the provider is this
-// route's layout.tsx.
-"use client";
-
-import { HashBrownDashboard } from "./hashbrown-renderer";
-import { Chat } from "./chat";
-
-export default function HashbrownRoute() {
-  return (
-    <HashBrownDashboard>
-      <div style={{ height: "100vh" }}>
-        <Chat />
-      </div>
-    </HashBrownDashboard>
-  );
+// CHANGED: this page's doc code does not compile as published (see FINDINGS.md), and in `next dev` one
+// compile error breaks every route of the app. The doc's code, verbatim, is in ./_doc/ (not routed, not
+// built); this stub keeps the other pages reachable. The page is ❌ and is not filmed.
+export default function Page() {
+  return <p>Not buildable from the doc as published: see _doc/ and FINDINGS.md.</p>;
 }

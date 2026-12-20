@@ -1,7 +1,7 @@
 "use client";
 // Doc: generative-ui/components/theming - the `theme` option (first block, React tab), verbatim except the
-// CHANGED runtimeUrl. ADDED: the imports, closing tag and a chat (agent `default`, the ADK JS agent of this page's runtime route).
-import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
+// CHANGED runtimeUrl, with the chat of the Components and surfaces setup (step 3).
+import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2"; // ADDED: import
 import "@copilotkit/react-core/v2/styles.css";
 import { standardUI } from "@copilotkit/react-core/v2/generative-ui";
 
@@ -18,7 +18,7 @@ export default function Page() {
         },
       }}
     >
-      <div style={{ height: "100vh" }}><CopilotChat /></div>
+      <CopilotChat />
     </CopilotKitProvider>
   );
 }

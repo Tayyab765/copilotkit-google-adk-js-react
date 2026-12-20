@@ -1,12 +1,10 @@
 "use client";
-// Doc: CartState + CartActions verbatim. ADDED: Cart type/state (never defined on the page), provider, chat.
-import { useState } from "react";
-import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
+// Doc: generative-ui/components/state-and-actions, CartState and CartActions, verbatim. The page never
+// defines `Cart` or where `cart` comes from ("give the state its value from your app").
+import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2"; // ADDED: import
 import "@copilotkit/react-core/v2/styles.css";
 import { useGenerativeUIState, useGenerativeUIFunction } from "@copilotkit/react-core/v2/generative-ui";
 import { shopUI } from "./catalog";
-
-type Cart = { items: { productId: string; quantity: number }[]; addItem: (id: string, q: number) => void }; // ADDED
 
 function CartState({ cart }: { cart: Cart }) {
   useGenerativeUIState(shopUI, "cart", { items: cart.items });
@@ -21,25 +19,14 @@ function CartActions({ cart }: { cart: Cart }) {
   return null;
 }
 
+// ADDED: mounts the page's components in the provider of the Catalogs page, with the chat of the
+// Components and surfaces setup (step 3). The page gives no cart to pass.
 export default function Page() {
-  // ADDED: a tiny cart
-  const [items, setItems] = useState<Cart["items"]>([]);
-  const cart: Cart = {
-    items,
-    addItem: (productId, quantity) =>
-      setItems((prev) => {
-        const hit = prev.find((i) => i.productId === productId);
-        return hit ? prev.map((i) => (i.productId === productId ? { ...i, quantity: i.quantity + quantity } : i)) : [...prev, { productId, quantity }];
-      }),
-  };
   return (
     <CopilotKitProvider runtimeUrl="/api/copilotkit-components-state-actions" /* CHANGED: doc "/api/copilotkit"; this page's own runtime (ADK JS agent) */ generativeUI={{ ui: shopUI }}>
-      <CartState cart={cart} />
-      <CartActions cart={cart} />
-      <div className="flex h-screen">
-        <div className="w-56 border-r p-4 text-sm"><b>Cart</b>{items.map((i) => <div key={i.productId}>{i.productId} x {i.quantity}</div>)}</div>
-        <div className="flex-1"><CopilotChat /></div>
-      </div>
+      <CartState />
+      <CartActions />
+      <CopilotChat />
     </CopilotKitProvider>
   );
 }

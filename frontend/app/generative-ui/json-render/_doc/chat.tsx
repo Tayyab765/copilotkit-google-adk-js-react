@@ -11,7 +11,6 @@ import { JsonRenderAssistantMessage } from "./json-render-renderer"; // ADDED: i
 export function Chat() {
   return (
     <CopilotChat
-      className="h-full" // CHANGED: full-height layout
       messageView={{
         assistantMessage:
           JsonRenderAssistantMessage as unknown as typeof CopilotChatAssistantMessage,

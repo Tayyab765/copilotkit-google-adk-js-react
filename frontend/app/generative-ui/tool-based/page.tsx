@@ -2,8 +2,7 @@
 
 import { z } from "zod";
 import { useFrontendTool } from "@copilotkit/react-core/v2";
-import { CopilotChat, useComponent } from "@copilotkit/react-core/v2"; // ADDED: the page never shows the useComponent call or a chat
-import { BarChart, barChartPropsSchema } from "./bar-chart"; // ADDED: import
+import { CopilotChat } from "@copilotkit/react-core/v2"; // ADDED: import for the chat below
 
 // Doc: https://docs.copilotkit.ai/google-adk-js/generative-ui/tool-based, step "Register the tool in the
 // browser" (app/page.tsx), verbatim.
@@ -22,26 +21,14 @@ export function BackgroundTool() {
   return null;
 }
 
-// ADDED: "Pass the schema and your component to useComponent:" is followed by no code on the ADK JS page.
-// The call below uses the name the page's callout suggests (render_bar_chart).
-function BarChartTool() {
-  useComponent({
-    name: "render_bar_chart",
-    description: "Display a bar chart with labeled numeric values.",
-    parameters: barChartPropsSchema,
-    render: BarChart,
-  });
-  return null;
-}
-
-// ADDED: a page that mounts the tools and a chat ("Render <BackgroundTool /> anywhere inside your
-// CopilotKit provider"); the provider is this route's layout.tsx.
+// ADDED: "Render <BackgroundTool /> anywhere inside your CopilotKit provider" (the provider is this route's
+// layout.tsx), next to a chat to talk to the agent. The page's useComponent / BarChart code is not shown on the
+// ADK JS page ("Pass the schema and your component to useComponent:" is followed by no code), so it is not here.
 export default function ToolBasedPage() {
   return (
-    <div style={{ height: "100vh" }}>
+    <>
       <BackgroundTool />
-      <BarChartTool />
-      <CopilotChat className="h-full" />
-    </div>
+      <CopilotChat />
+    </>
   );
 }

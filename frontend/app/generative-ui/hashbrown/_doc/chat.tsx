@@ -6,12 +6,11 @@ import {
   CopilotChat,
   CopilotChatAssistantMessage,
 } from "@copilotkit/react-core/v2"; // ADDED: imports
-import { HashBrownRenderMessage } from "./hashbrown-renderer"; // ADDED: import
+import { HashBrownRenderMessage } from "./hashbrown-renderer"; // ADDED: import (the page never defines HashBrownRenderMessage)
 
 export function Chat() {
   return (
     <CopilotChat
-      className="h-full" // CHANGED: full-height layout
       messageView={{
         assistantMessage:
           HashBrownRenderMessage as unknown as typeof CopilotChatAssistantMessage,

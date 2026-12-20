@@ -3,5 +3,5 @@
 import { HeadlessInterruptPanelRaw } from "./headless-panel-raw"; // ADDED
 
 export default function HeadlessRawPage() { // ADDED
-  return <main style={{ padding: 24 }}><HeadlessInterruptPanelRaw /></main>; // ADDED
+  return <HeadlessInterruptPanelRaw />; // ADDED
 } // ADDED

@@ -5,7 +5,7 @@ import { CopilotKit } from "@copilotkit/react-core/v2";
 export default function SlotsLayout({ children }: { children: React.ReactNode }) {
   return (
     <CopilotKit runtimeUrl="/api/copilotkit-slots" agent="my_agent" useSingleEndpoint={false}>
-      <div style={{ height: "100vh" }}>{children}</div>
+      {children}
     </CopilotKit>
   );
 }

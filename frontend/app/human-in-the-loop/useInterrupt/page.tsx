@@ -10,9 +10,7 @@ export default function UseInterruptPage() { // ADDED
     // CHANGED: this page's runtime (scheduler agent), agent id from the quickstart
     <CopilotKit runtimeUrl="/api/copilotkit-human-in-the-loop-interrupt" agent="my_agent" useSingleEndpoint={false}>
       <MeetingPicker />
-      <div style={{ height: "100vh" }}> {/* ADDED */}
-        <CopilotChat /> {/* ADDED */}
-      </div>
+      <CopilotChat /> {/* ADDED: the page names <CopilotChat> as where the element renders */}
     </CopilotKit>
   );
 }

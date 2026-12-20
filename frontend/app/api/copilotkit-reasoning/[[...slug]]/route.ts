@@ -1,6 +1,5 @@
-// CHANGED: this page's own copy of the quickstart runtime (app/api/copilotkit/[[...slug]]/route.ts).
-// The page needs an agent that streams reasoning, and shows no agent for ADK JS ("Not available for
-// ADK JS yet"); the one change is marked ADDED below.
+// CHANGED: this page's own copy of the quickstart runtime (app/api/copilotkit/[[...slug]]/route.ts),
+// so its route is isolated from the other pages. The page shows no runtime or agent code for ADK JS.
 import {
   CopilotKitIntelligence,
   CopilotRuntime,
@@ -13,9 +12,6 @@ const agent = new Agent({
   name: "assistant",
   model: "gemini-3.8-flash",
   instruction: "Be helpful and fun!",
-  // ADDED: no page step says how to make an ADK JS agent stream reasoning. Gemini returns its
-  // thought summaries only with includeThoughts; @ag-ui/adk-js turns them into REASONING_* events.
-  generateContentConfig: { thinkingConfig: { includeThoughts: true } },
 });
 
 const runtime = new CopilotRuntime({

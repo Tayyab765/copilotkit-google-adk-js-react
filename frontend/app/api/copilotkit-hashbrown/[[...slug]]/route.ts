@@ -1,6 +1,5 @@
-// ADDED: runtime for https://docs.copilotkit.ai/google-adk-js/generative-ui/hashbrown. The page says "Not available
-// for ADK JS yet" and its Backend section only shows an example assistant message ({ "ui": [...] }). The
-// quickstart route with an ADK agent whose instruction asks for that envelope.
+// Quickstart route (app/api/copilotkit/[[...slug]]/route.ts) for https://docs.copilotkit.ai/google-adk-js/generative-ui/hashbrown.
+// The page gives no agent, instruction or backend code (its Backend section shows only an example agent output).
 import {
   CopilotKitIntelligence,
   CopilotRuntime,
@@ -9,25 +8,10 @@ import {
 import { ADKJSAgent } from "@ag-ui/adk-js";
 import { Agent, InMemorySessionService } from "@google/adk";
 
-// ADDED: the page gives no agent or instruction, only the shape of the expected output.
 const agent = new Agent({
   name: "assistant",
   model: "gemini-3.8-flash",
-  instruction: `You draw sales dashboards. Answer every request with ONE JSON object and nothing else
-(no Markdown fence, no prose before it) of the shape { "ui": [ ... ] }.
-Each item of "ui" is one component: { "<name>": { "props": { ... } } }.
-
-Components:
-- metric: { "label": string, "value": string }
-- pieChart: { "title": string, "data": string }  data is a JSON-encoded string of [{"label","value"}]
-- barChart: { "title": string, "data": string }  data is a JSON-encoded string of [{"label","value"}]
-- dealCard: { "title": string, "stage": "prospect"|"qualified"|"proposal"|"negotiation"|"closed-won"|"closed-lost", "value": number }
-- Markdown: { "children": string }
-
-Example:
-{"ui":[{"metric":{"props":{"label":"Total Revenue","value":"$1.2M"}}},{"pieChart":{"props":{"title":"Revenue by Segment","data":"[{\\"label\\":\\"Enterprise\\",\\"value\\":600000},{\\"label\\":\\"SMB\\",\\"value\\":400000}]"}}}]}
-
-Make up plausible sample data when the user gives none.`,
+  instruction: "Be helpful and fun!",
 });
 
 const runtime = new CopilotRuntime({

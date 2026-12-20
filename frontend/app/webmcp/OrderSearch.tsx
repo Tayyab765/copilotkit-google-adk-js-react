@@ -19,13 +19,3 @@ export function OrderSearch() {
 
   return null;
 }
-
-// ADDED: searchOrders is called above but never defined on the page. Fixed fake data.
-async function searchOrders(status: "open" | "shipped" | "delivered") {
-  const all = [
-    { id: "A-1001", status: "open", total: 42 },
-    { id: "A-1002", status: "shipped", total: 18 },
-    { id: "A-1003", status: "delivered", total: 99 },
-  ];
-  return all.filter((o) => o.status === status);
-}

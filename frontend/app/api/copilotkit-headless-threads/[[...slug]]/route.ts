@@ -1,6 +1,7 @@
 // Doc: https://docs.copilotkit.ai/google-adk-js/headless-threads ("Configure your Runtime with CopilotKit
 // Intelligence", server.ts), verbatim. ADDED: the quickstart's ADK JS agent the snippet's `agent` refers
-// to, the stand-in `verifyAppSession` it calls, and the Next.js handler (the snippet stops at the runtime).
+// to, and the Next.js handler (the snippet stops at the runtime). `verifyAppSession` is never defined or
+// imported on the page, so it stays undefined here.
 import {
   CopilotKitIntelligence,
   CopilotRuntime,
@@ -20,17 +21,6 @@ const agent = new ADKJSAgent({
   sessionService: new InMemorySessionService(),
   userId: "demo_user",
 });
-
-// ADDED: `verifyAppSession` is never defined or imported on the page. Stand-in with the quickstart's
-// demo identity (x-user-id header, else "anonymous").
-async function verifyAppSession(request: Request) {
-  return {
-    user: {
-      id: request.headers.get("x-user-id") ?? "anonymous",
-      name: request.headers.get("x-user-name") ?? "Anonymous",
-    },
-  };
-}
 
 const runtime = new CopilotRuntime({
   agents: {

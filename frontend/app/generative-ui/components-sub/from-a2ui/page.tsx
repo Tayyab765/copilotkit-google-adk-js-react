@@ -1,18 +1,11 @@
 "use client";
-// Doc: generative-ui/components/from-a2ui "After" catalog (appUI acme/flights@1) and "After" provider, verbatim.
-// ADDED: the Airport and Arrow React components (the page keeps "your renderers" but never shows them),
-// the zod import, and a chat (agent `default`, the ADK JS agent of this page's runtime route).
-import { z } from "zod";
-import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
+// Doc: generative-ui/components/from-a2ui "After" catalog (appUI acme/flights@1) and "After" provider, verbatim,
+// with the chat of the Components and surfaces setup (step 3). The page never defines the `Airport` and
+// `Arrow` components ("Your renderers stay as they are").
+import { z } from "zod"; // ADDED: import for `z`, used by the catalog
+import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2"; // ADDED: import
 import "@copilotkit/react-core/v2/styles.css";
 import { createGenerativeUI, standardUI } from "@copilotkit/react-core/v2/generative-ui";
-
-function Airport({ code, city }: { code: string; city: string }) { // ADDED
-  return <div className="inline-block border rounded p-2 text-center"><b>{code}</b><div className="text-xs">{city}</div></div>;
-}
-function Arrow() { // ADDED
-  return <span className="mx-2 text-xl">→</span>;
-}
 
 export const appUI = createGenerativeUI({
   id: "acme/flights@1",
@@ -30,7 +23,7 @@ export const appUI = createGenerativeUI({
 export default function Page() {
   return (
     <CopilotKitProvider runtimeUrl="/api/copilotkit-components-from-a2ui" /* CHANGED: doc "/api/copilotkit"; this page's own runtime (ADK JS agent) */ generativeUI={{ ui: appUI }}>
-      <div style={{ height: "100vh" }}><CopilotChat /></div>
+      <CopilotChat />
     </CopilotKitProvider>
   );
 }
