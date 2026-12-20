@@ -1,12 +1,14 @@
 /**
  * Group D pages of https://docs.copilotkit.ai/google-adk-js. Spread into PAGES in pages.config.ts.
- * Each page has its own runtime route (frontend/app/api/copilotkit-<id>/[[...slug]]/route.ts) with an ADK JS agent.
+ * Each page has its own runtime route (frontend/app/api/copilotkit-<id>/[[...slug]]/route.ts) with an ADK JS agent,
+ * except the Components and surfaces pages: one runtime (the quickstart's app/api/copilotkit) and agent AGENT.
  */
 import type { PageDefinition } from '../core/types';
 
 const R = (id: string, endLine: number, startLine = 1) => ({
   filePath: `frontend/app/api/copilotkit-${id}/[[...slug]]/route.ts`, startLine, endLine,
 });
+const AGENT = { filePath: 'frontend/harness/agents-components.ts', startLine: 1, endLine: 24 }; // Components and surfaces agent
 const SLOW = { replyStartMs: 180000, replyStreamMs: 180000 };
 
 export const PAGES_D: PageDefinition[] = [
@@ -16,7 +18,7 @@ export const PAGES_D: PageDefinition[] = [
     ideFile: 'frontend/app/generative-ui/components/providers.tsx', startLine: 3, endLine: 15,
     extraTabs: [
       { filePath: 'frontend/app/generative-ui/components/page.tsx', startLine: 1, endLine: 7 },
-      R('components', 37),
+      AGENT,
     ],
     prompt: 'Compare the Starter, Team, and Enterprise plans in a table',
     prompts: ['Compare the Starter, Team, and Enterprise plans in a table', 'Show a card with a bar chart of plan prices: Starter 10, Team 30, Enterprise 99, and a Buy button.'],
@@ -28,7 +30,7 @@ export const PAGES_D: PageDefinition[] = [
     ideFile: 'frontend/app/generative-ui/components-sub/surfaces/page.tsx', startLine: 15, endLine: 38,
     extraTabs: [
       { filePath: 'frontend/app/generative-ui/components-sub/catalogs/catalog.tsx', startLine: 1, endLine: 42 },
-      R('components-surfaces', 37),
+      AGENT,
     ],
     prompt: 'Show two running shoes in the featured products area: AeroRun 79 dollars image https://picsum.photos/200, Trail 59 dollars image https://picsum.photos/201. No questions.',
     prompts: ['Show two running shoes in the featured products area: AeroRun 79 dollars image https://picsum.photos/200, Trail 59 dollars image https://picsum.photos/201. No questions.', 'Show two hiking boots in the featured products area: SummitPro 129 dollars image https://picsum.photos/202, RidgeLite 99 dollars image https://picsum.photos/203. No questions.'],
@@ -40,7 +42,7 @@ export const PAGES_D: PageDefinition[] = [
     ideFile: 'frontend/app/generative-ui/components-sub/catalogs/catalog.tsx', startLine: 1, endLine: 42,
     extraTabs: [
       { filePath: 'frontend/app/generative-ui/components-sub/catalogs/page.tsx', startLine: 1, endLine: 14 },
-      R('components-catalogs', 37),
+      AGENT,
     ],
     prompt: 'Show me two running shoes as product cards in a grid.',
     prompts: ['Show me two running shoes as product cards in a grid.', 'Show me two hiking boots as product cards in a grid.'],
@@ -50,7 +52,7 @@ export const PAGES_D: PageDefinition[] = [
     id: 'components-standard-catalog', name: 'Generative UI - Components: Standard catalog', videoName: 'ComponentsStandardCatalog',
     docPath: 'generative-ui/components/standard-catalog', route: 'generative-ui/components-sub/standard-catalog',
     ideFile: 'frontend/app/generative-ui/components-sub/standard-catalog/page.tsx', startLine: 1, endLine: 20,
-    extraTabs: [R('components-standard-catalog', 37)],
+    extraTabs: [AGENT],
     prompt: 'Show a table of three plans, Starter 19 dollars 3 seats, Growth 49 dollars 10 seats, Business 99 dollars 25 seats, and a bar chart of the prices. No questions.',
     prompts: ['Show a table of three plans, Starter 19 dollars 3 seats, Growth 49 dollars 10 seats, Business 99 dollars 25 seats, and a bar chart of the prices. No questions.', 'Show a table of three plans, Basic 15 dollars 2 seats, Pro 45 dollars 8 seats, Premium 120 dollars 30 seats, and a bar chart of the prices. No questions.'],
     timeouts: SLOW,
@@ -61,7 +63,7 @@ export const PAGES_D: PageDefinition[] = [
     ideFile: 'frontend/app/generative-ui/components-sub/state-and-actions/catalog.tsx', startLine: 14, endLine: 53,
     extraTabs: [
       { filePath: 'frontend/app/generative-ui/components-sub/state-and-actions/page.tsx', startLine: 1, endLine: 32 },
-      R('components-state-actions', 37),
+      AGENT,
     ],
     prompt: 'Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.',
     prompts: ['Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.', 'Show me product cards for productId boot-1 named Summit and productId boot-2 named Ridge.'],
@@ -71,7 +73,7 @@ export const PAGES_D: PageDefinition[] = [
     id: 'components-theming', name: 'Generative UI - Components: Theming', videoName: 'ComponentsTheming',
     docPath: 'generative-ui/components/theming', route: 'generative-ui/components-sub/theming',
     ideFile: 'frontend/app/generative-ui/components-sub/theming/page.tsx', startLine: 1, endLine: 24,
-    extraTabs: [R('components-theming', 37)],
+    extraTabs: [AGENT],
     prompt: 'Show me a card with a title, a short description and a primary button.',
     prompts: ['Show me a card with a title, a short description and a primary button.', 'Show me a card titled SummitPro boots with a short description and a Buy button.'],
     timeouts: SLOW,
@@ -79,8 +81,8 @@ export const PAGES_D: PageDefinition[] = [
   {
     id: 'components-transports', name: 'Generative UI - Components: Transports', videoName: 'ComponentsTransports',
     docPath: 'generative-ui/components/transports', route: 'generative-ui/components-sub/transports',
-    ideFile: 'frontend/app/api/copilotkit-components-transports/[[...slug]]/route.ts', startLine: 1, endLine: 30,
-    extraTabs: [{ filePath: 'frontend/app/generative-ui/components-sub/transports/page.tsx', startLine: 1, endLine: 15 }],
+    ideFile: 'frontend/app/generative-ui/components-sub/transports/page.tsx', startLine: 1, endLine: 15,
+    extraTabs: [{ filePath: 'frontend/app/generative-ui/components-sub/transports/_doc/route.ts', startLine: 1, endLine: 8 }, AGENT],
     prompt: 'Show me a card with a seats slider and a price label.',
     prompts: ['Show me a card with a seats slider and a price label.', 'Show me a card with a storage slider and a monthly price label.'],
     timeouts: SLOW,
@@ -89,7 +91,7 @@ export const PAGES_D: PageDefinition[] = [
     id: 'components-markdown-mode', name: 'Generative UI - Components: Markdown mode', videoName: 'ComponentsMarkdownMode',
     docPath: 'generative-ui/components/markdown-mode', route: 'generative-ui/components-sub/markdown-mode',
     ideFile: 'frontend/app/generative-ui/components-sub/markdown-mode/page.tsx', startLine: 1, endLine: 14,
-    extraTabs: [R('components-markdown-mode', 37)],
+    extraTabs: [AGENT],
     prompt: 'Show me a card with a seats slider and a price label.',
     prompts: ['Show me a card with a seats slider and a price label.', 'Show me a card with a storage slider and a monthly price label.'],
     timeouts: SLOW,
@@ -98,7 +100,7 @@ export const PAGES_D: PageDefinition[] = [
     id: 'components-from-a2ui', name: 'Generative UI - Components: Adopt from A2UI', videoName: 'ComponentsFromA2ui',
     docPath: 'generative-ui/components/from-a2ui', route: 'generative-ui/components-sub/from-a2ui',
     ideFile: 'frontend/app/generative-ui/components-sub/from-a2ui/page.tsx', startLine: 1, endLine: 29,
-    extraTabs: [R('components-from-a2ui', 32)],
+    extraTabs: [AGENT],
     prompt: 'Render UI with two Airport components and an Arrow between them: SFO San Francisco, then JFK New York. No questions.',
     prompts: ['Render UI with two Airport components and an Arrow between them: SFO San Francisco, then JFK New York. No questions.', 'Render UI with two Airport components and an Arrow between them: LAX Los Angeles, then ORD Chicago. No questions.'],
     timeouts: SLOW,
