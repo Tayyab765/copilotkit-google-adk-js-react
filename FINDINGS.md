@@ -25,10 +25,7 @@ Statuses from probes on 2026-12-20, with only each page's own code, its prose an
 - **#16** WebMCP: `searchOrders` is called in both the `useFrontendTool` and the `CopilotKitCore` snippets and never defined. **Result:** the tool call throws `ReferenceError: searchOrders is not defined`; no reply rendered.
 - **#17** Sub-agents: the supervisor calls `research_agent`, the run ends and no reply or delegation reaches the UI on every probe run (4 runs, 2026-12-20).
 - **#18** Slots: the welcome-screen / assistant-message / disclaimer demo code is empty ("Not available for ADK JS yet"); with the page's own slot snippets the agent's reply never renders (4 runs, 2026-12-20: no assistant message within 90 s).
-- **#19** Generative UI components: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, "no renderer is registered", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode.
-- **#20** Surfaces: `FeaturedProducts` uses `Product` and `ProductRow`, never defined. **Error:** `ReferenceError: ProductRow is not defined` (route 500).
-- **#21** State and actions: `Cart` and the `cart` passed to `CartState` / `CartActions` are never defined; `shopUI` is shown in two conflicting blocks. **Error:** `TypeError: Cannot read properties of undefined (reading 'items')` (route 500).
-- **#22** Adopt from A2UI: the "After" catalog references `Airport` and `Arrow` renderers that are never shown. **Error:** `ReferenceError: Airport is not defined` (route 500).
+- **#19** Generative UI components: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, "no renderer is registered", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI.
 - **#23** A2UI: the recommended `myCatalog` setup has no code; the operation helpers are Python only. **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` on every run. Same on A2UI Styling and A2UI Advanced.
 - **#24** A2UI Dynamic Schema: every step is empty ("Not available for ADK JS yet"): no definitions, renderers, catalog, provider or agent. **Error:** `ReferenceError: catalog is not defined` (route 500).
 - **#25** A2UI Fixed Schema: catalog, definitions, renderers and the agent's `display_flight` tool are not shown ("Not available for ADK JS yet"). **Error:** `Module not found: Can't resolve './a2ui/catalog'` (kept in `_doc/`).
@@ -36,6 +33,9 @@ Statuses from probes on 2026-12-20, with only each page's own code, its prose an
 ## Minor notes
 
 - **#1** With `cacheComponents` (the `create-next-app` default), `CopilotKitProvider` logs ``Next.js encountered the unstable value `require('node:crypto').randomUUID()` `` on every route; the dev "N Issues" badge is turned off (`devIndicators: false`, marked HARNESS).
+- **#20** Surfaces: `FeaturedProducts` uses `Product` and `ProductRow`, never defined (`ReferenceError: ProductRow is not defined`, route 500); the harness adds them (`ADDED:`). The page then loads; its surface fails as in #19.
+- **#21** State and actions: `Cart` and the `cart` passed to `CartState` / `CartActions` are never defined (route 500); `shopUI` is shown in two conflicting blocks. The harness adds a `Cart` type and a small cart (`ADDED:`); the page then loads and fails as in #19.
+- **#22** Adopt from A2UI: the "After" catalog references `Airport` and `Arrow` renderers that are never shown (`ReferenceError: Airport is not defined`, route 500); the harness adds both (`ADDED:`). The page then loads and fails as in #19.
 - **#26** CopilotChat: "Code example" is empty ("Not available for ADK JS yet"); the `useAgenticChatSuggestions` hook it names is never shown.
 - **#27** CopilotSidebar: "Configuring the sidebar" is empty ("Not available for ADK JS yet"); `<MainContent />` and `<Suggestions />` are never shown.
 - **#28** CopilotPopup: the example it describes (open by default, `labels` placeholder) is not shown ("Not available for ADK JS yet"); `<MainContent />` / `<Suggestions />` never shown.

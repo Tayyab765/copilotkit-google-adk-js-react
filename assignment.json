@@ -304,7 +304,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
@@ -317,9 +317,9 @@
    "docPath": "generative-ui/components/surfaces",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [20],
+   "findings": [19, 20],
    "notes": [
-    "Issue: `FeaturedProducts` uses `Product` and `ProductRow`, never defined"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
@@ -334,7 +334,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
@@ -349,7 +349,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
@@ -362,9 +362,9 @@
    "docPath": "generative-ui/components/state-and-actions",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [21],
+   "findings": [19, 21],
    "notes": [
-    "Issue: `Cart` and the `cart` passed to `CartState` / `CartActions` are never defined; `shopUI` is shown in two conflicting blocks"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
@@ -379,7 +379,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
@@ -394,7 +394,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
@@ -409,7 +409,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
@@ -422,9 +422,9 @@
    "docPath": "generative-ui/components/from-a2ui",
    "reachable": "sidebar",
    "status": "❌",
-   "findings": [22],
+   "findings": [19, 22],
    "notes": [
-    "Issue: the \"After\" catalog references `Airport` and `Arrow` renderers that are never shown"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI"
    ],
    "links": []
   },
