@@ -5,6 +5,8 @@ import {
 } from "@copilotkit/runtime/v2";
 import { ADKJSAgent } from "@ag-ui/adk-js";
 import { Agent, InMemorySessionService } from "@google/adk";
+// CHANGED: the Components and surfaces pages use agentId "genui-components", which no doc step registers.
+import { harnessAgents as gc } from "../../../../harness/agents-components";
 
 const agent = new Agent({
   name: "assistant",
@@ -21,6 +23,7 @@ const runtime = new CopilotRuntime({
       // ADK keeps sessions per user. Resolve the id from your own auth.
       userId: "demo_user",
     }),
+    ...gc, // CHANGED: Components and surfaces agent (see above)
   },
   intelligence: new CopilotKitIntelligence({
     apiKey: process.env.CPK_INTELLIGENCE_API_KEY!,

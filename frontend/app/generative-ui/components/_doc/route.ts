@@ -2,7 +2,7 @@
 // app/api/copilotkit/[[...slug]]/route.ts, verbatim. Kept here (a private folder, not served) as the
 // doc's own runtime: it is a BuiltInAgent over TanStack AI with OpenAI, not an ADK JS agent, and its
 // packages (@tanstack/ai, @tanstack/ai-openai) are not installed in this harness. As the page says ("Already
-// have CopilotKit running? Do step 3 only."), the pages use the quickstart runtime (app/api/copilotkit, ADK JS my_agent).
+// have CopilotKit running? Do step 3 only."), the pages use the quickstart runtime (app/api/copilotkit) and agent genui-components (harness/agents-components.ts).
 import { chat } from "@tanstack/ai";
 import { openaiText } from "@tanstack/ai-openai";
 import {

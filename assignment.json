@@ -304,7 +304,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -334,7 +334,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -349,7 +349,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -379,7 +379,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -394,7 +394,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
@@ -409,7 +409,7 @@
    "status": "❌",
    "findings": [19],
    "notes": [
-    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
+    "Issue: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, \"no renderer is registered\", or plain text). Same on Catalogs, Standard catalog, Theming, Transports and Markdown mode"
    ],
    "links": []
   },
