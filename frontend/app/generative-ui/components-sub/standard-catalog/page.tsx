@@ -13,7 +13,7 @@ export const appUI = createGenerativeUI({
 
 export default function Page() {
   return (
-    <CopilotKitProvider runtimeUrl="/api/copilotkit-components-standard-catalog" /* CHANGED: doc "/api/copilotkit"; this page's own runtime (ADK JS agent) */ generativeUI={{ ui: appUI }}>
+    <CopilotKitProvider runtimeUrl="/api/copilotkit" agentId="my_agent" /* CHANGED: agentId my_agent, the quickstart ADK JS agent ("Already have CopilotKit running? Do step 3 only. Your runtime needs no change."); the doc provider names no agent and this runtime has no "default" */ generativeUI={{ ui: appUI }}>
       <CopilotChat />
     </CopilotKitProvider>
   );

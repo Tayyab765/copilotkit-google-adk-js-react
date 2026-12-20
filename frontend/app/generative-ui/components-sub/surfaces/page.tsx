@@ -21,7 +21,7 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
 export default function Page() {
   return (
     <CopilotKitProvider
-      runtimeUrl="/api/copilotkit-components-surfaces" /* CHANGED: doc "/api/copilotkit"; this page's own runtime (ADK JS agent) */
+      runtimeUrl="/api/copilotkit" agentId="my_agent" /* CHANGED: agentId my_agent, the quickstart ADK JS agent ("Already have CopilotKit running? Do step 3 only. Your runtime needs no change."); the doc provider names no agent and this runtime has no "default" */
       generativeUI={{
         ui: shopUI,
         errorBoundary: {
