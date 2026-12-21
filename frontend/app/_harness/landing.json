@@ -546,7 +546,7 @@
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/google-adk-js/generative-ui/tool-based",
    "route": "/generative-ui/tool-based",
-   "prompt": "Show me a bar chart of quarterly sales: Q1 120, Q2 150, Q3 170, Q4 210.",
+   "prompt": "Change the background to a light blue gradient.",
    "notes": [
     "Issue: \"Pass the schema and your component to useComponent:\" has no code and the `BarChart` component is never shown (\"Not available for ADK JS yet\")"
    ],
@@ -976,27 +976,45 @@
    "id": "a2ui-fixed",
    "label": "Fixed Schema A2UI",
    "group": "A2UI",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/google-adk-js/generative-ui/a2ui/fixed-schema",
    "route": "/a2ui-fixed-schema",
    "prompt": "Find me a flight from SFO to JFK on United for $289",
-   "notes": [
-    "Issue: catalog, definitions, renderers and the agent's `display_flight` tool are not shown (\"Not available for ADK JS yet\")"
-   ],
+   "notes": [],
    "findings": [
     25
    ],
    "files": [
     {
-     "path": "frontend/app/a2ui-fixed-schema/_doc/page.tsx",
+     "path": "frontend/app/a2ui-fixed-schema/page.tsx",
      "startLine": 1,
      "endLine": 18
     },
     {
+     "path": "frontend/app/a2ui-fixed-schema/a2ui/catalog.ts",
+     "startLine": 1,
+     "endLine": 11
+    },
+    {
+     "path": "frontend/app/a2ui-fixed-schema/a2ui/definitions.ts",
+     "startLine": 1,
+     "endLine": 14
+    },
+    {
+     "path": "frontend/app/a2ui-fixed-schema/a2ui/renderers.tsx",
+     "startLine": 1,
+     "endLine": 14
+    },
+    {
+     "path": "frontend/app/api/copilotkit-a2ui-fixed/[[...slug]]/display-flight.ts",
+     "startLine": 1,
+     "endLine": 55
+    },
+    {
      "path": "frontend/app/api/copilotkit-a2ui-fixed/[[...slug]]/route.ts",
      "startLine": 1,
-     "endLine": 30
+     "endLine": 32
     }
    ]
   },

@@ -14,7 +14,7 @@ export const PAGES_B: PageDefinition[] = [
       { filePath: 'frontend/app/api/copilotkit-tool-based/[[...slug]]/route.ts', startLine: 11, endLine: 17 },
       { filePath: 'frontend/app/generative-ui/tool-based/bar-chart.tsx', startLine: 1, endLine: 13 },
     ],
-    prompt: 'Show me a bar chart of quarterly sales: Q1 120, Q2 150, Q3 170, Q4 210.',
+    prompt: 'Change the background to a light blue gradient.',
   },
   {
     id: 'tool-rendering', name: 'Generative UI - Tool Call Rendering', videoName: 'ToolRendering',

@@ -466,11 +466,9 @@
    "child": false,
    "docPath": "generative-ui/a2ui/fixed-schema",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [25],
-   "notes": [
-    "Issue: catalog, definitions, renderers and the agent's `display_flight` tool are not shown (\"Not available for ADK JS yet\")"
-   ],
+   "notes": [],
    "links": []
   },
   {

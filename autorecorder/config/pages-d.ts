@@ -65,8 +65,8 @@ export const PAGES_D: PageDefinition[] = [
       { filePath: 'frontend/app/generative-ui/components-sub/state-and-actions/page.tsx', startLine: 1, endLine: 32 },
       AGENT,
     ],
-    prompt: 'Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.',
-    prompts: ['Show me product cards for productId shoe-1 named Runner and productId shoe-2 named Trail.', 'Show me product cards for productId boot-1 named Summit and productId boot-2 named Ridge.'],
+    prompt: 'Show me a product card for the Trail Runner shoe, product id trail-runner.',
+    prompts: ['Show me a product card for the Trail Runner shoe, product id trail-runner.', 'Show me a product card for the Trail Runner shoe, product id trail-runner.'],
     timeouts: SLOW,
   },
   {
@@ -126,10 +126,14 @@ export const PAGES_D: PageDefinition[] = [
   {
     id: 'a2ui-fixed', name: 'Generative UI - A2UI Fixed Schema', videoName: 'A2UIFixed',
     docPath: 'generative-ui/a2ui/fixed-schema', route: 'a2ui-fixed-schema',
-    ideFile: 'frontend/app/a2ui-fixed-schema/_doc/page.tsx', startLine: 1, endLine: 18,
+    ideFile: 'frontend/app/a2ui-fixed-schema/page.tsx', startLine: 1, endLine: 18,
     extraTabs: [
-      R('a2ui-fixed', 30),
-      ],
+      { filePath: 'frontend/app/a2ui-fixed-schema/a2ui/catalog.ts', startLine: 1, endLine: 11 },
+      { filePath: 'frontend/app/a2ui-fixed-schema/a2ui/definitions.ts', startLine: 1, endLine: 14 },
+      { filePath: 'frontend/app/a2ui-fixed-schema/a2ui/renderers.tsx', startLine: 1, endLine: 14 },
+      { filePath: 'frontend/app/api/copilotkit-a2ui-fixed/[[...slug]]/display-flight.ts', startLine: 1, endLine: 55 },
+      R('a2ui-fixed', 32),
+    ],
     prompt: 'Find me a flight from SFO to JFK on United for $289',
     timeouts: SLOW,
   },

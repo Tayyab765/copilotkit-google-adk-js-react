@@ -4,7 +4,7 @@ Open doc defects for https://docs.copilotkit.ai/google-adk-js (React / Next.js; 
 
 Stack: `@copilotkit/react-core` / `@copilotkit/runtime` / `@copilotkit/a2ui-renderer` 1.93.0, `@ag-ui/adk-js` 0.0.1, `@ag-ui/client` 1.0.5, `@google/adk` 2.7.0, `next` 16.5.3, `react` 19.3.1 · model `gemini-3.8-flash` as the docs write it · Node 24.21, npm 12 · Microsoft Windows 11 Home Single Language · docs snapshot in `doc-snapshot/` (2026-12-18, equal to the live docs on 2026-12-20).
 
-Statuses from probes on 2026-12-20, with only each page's own code, its prose and QA-RULES §2 wiring in the harness (doc gaps are not filled). Pages whose doc code does not compile keep it verbatim in their route's `_doc/` folder, because in `next dev` one compile error breaks every route.
+Statuses from probes on 2026-12-20, with only each page's own code, its prose and QA-RULES §2 wiring in the harness (doc gaps are not filled, except the marked dummy code on A2UI Fixed Schema, #25). Pages whose doc code does not compile keep it verbatim in their route's `_doc/` folder, because in `next dev` one compile error breaks every route.
 
 ## Dev blockers (seen with `npm run dev` and normal use of the page)
 
@@ -13,7 +13,7 @@ Statuses from probes on 2026-12-20, with only each page's own code, its prose an
 - **#4** Voice: "create a CopilotRuntime with a transcriptionService", but the service code, the API route and the page are empty ("Not available for ADK JS yet"). **Result:** `/info` reports `audioFileTranscriptionEnabled: false`, no mic button.
 - **#5** Reasoning: the `page.tsx` and `reasoning-block.tsx` tabs are empty ("Not available for ADK JS yet"); the published imports name `./reasoning-block`. **Error:** `Module not found: Can't resolve './reasoning-block'` (the route is kept in `_doc/`; in `next dev` this error breaks every route).
 - **#6** Headless Threads: the `server.ts` snippet calls `verifyAppSession(request)`, never defined or imported. **Error:** `ReferenceError: verifyAppSession is not defined` in `identifyUser` on every request (threads 500, run 500).
-- **#7** Components as Tools: "Pass the schema and your component to useComponent:" has no code and the `BarChart` component is never shown ("Not available for ADK JS yet"). **Result:** only `change_background` works; no chart can render.
+- **#7** Components as Tools: "Pass the schema and your component to useComponent:" has no code and the `BarChart` component is never shown ("Not available for ADK JS yet"). **Result:** only `change_background` works; no chart can render. Bar chart note: the page's own check, "ask the agent for a bar chart of quarterly sales", gets a text table with bars typed as `█` characters, not a chart component (2 of 2 runs, 2026-12-21).
 - **#8** JSON Render: "Copy catalog.ts and registry.tsx", never shown; `parseSpec` undefined; no agent or instruction for ADK JS ("Not available for ADK JS yet"). **Error:** `Module not found: Can't resolve './registry'` (kept in `_doc/`).
 - **#9** Hashbrown: only a 3-line renderer excerpt; `HashBrownDashboard`, `HashBrownRenderMessage` and the UI kit are never shown; no agent ("Not available for ADK JS yet"). **Error:** the excerpt does not compile (top-level `return`, `content` / `kit` undefined; kept in `_doc/`).
 - **#10** MCP Apps: the only runtime code is `BuiltInAgent` (wrong framework); "Add your MCP server to mcpApps.servers" has no code ("Not available for ADK JS yet"). **Result:** no reply rendered on every probe run.
@@ -28,7 +28,6 @@ Statuses from probes on 2026-12-20, with only each page's own code, its prose an
 - **#19** Generative UI components: the only agent is `BuiltInAgent` (wrong framework); with the quickstart ADK JS agent, also given step 2's system prompt, the model never renders a surface (`render_ui` called, "no renderer is registered", or plain text). Same on Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode and Adopt from A2UI.
 - **#23** A2UI: the recommended `myCatalog` setup has no code; the operation helpers are Python only. **Error:** `A2UI render error: Cannot read properties of undefined (reading 'map')` on every run. Same on A2UI Styling and A2UI Advanced.
 - **#24** A2UI Dynamic Schema: every step is empty ("Not available for ADK JS yet"): no definitions, renderers, catalog, provider or agent. **Error:** `ReferenceError: catalog is not defined` (route 500).
-- **#25** A2UI Fixed Schema: catalog, definitions, renderers and the agent's `display_flight` tool are not shown ("Not available for ADK JS yet"). **Error:** `Module not found: Can't resolve './a2ui/catalog'` (kept in `_doc/`).
 
 ## Minor notes
 
@@ -36,6 +35,7 @@ Statuses from probes on 2026-12-20, with only each page's own code, its prose an
 - **#20** Surfaces: `FeaturedProducts` uses `Product` and `ProductRow`, never defined (`ReferenceError: ProductRow is not defined`, route 500); the harness adds them (`ADDED:`). The page then loads; its surface fails as in #19.
 - **#21** State and actions: `Cart` and the `cart` passed to `CartState` / `CartActions` are never defined (route 500); `shopUI` is shown in two conflicting blocks. The harness adds a `Cart` type and a small cart (`ADDED:`); the page then loads and fails as in #19.
 - **#22** Adopt from A2UI: the "After" catalog references `Airport` and `Arrow` renderers that are never shown (`ReferenceError: Airport is not defined`, route 500); the harness adds both (`ADDED:`). The page then loads and fails as in #19.
+- **#25** A2UI Fixed Schema: catalog, definitions, renderers and the agent's `display_flight` tool are not shown ("Not available for ADK JS yet"; as published: `Module not found: Can't resolve './a2ui/catalog'`). The harness adds dummy versions of all four, not from the doc (`ADDED:`, in `a2ui/` and `display-flight.ts`); with them the flight card renders (2 of 2 runs, 2026-12-21). ✅ by the owner's decision.
 - **#26** CopilotChat: "Code example" is empty ("Not available for ADK JS yet"); the `useAgenticChatSuggestions` hook it names is never shown.
 - **#27** CopilotSidebar: "Configuring the sidebar" is empty ("Not available for ADK JS yet"); `<MainContent />` and `<Suggestions />` are never shown.
 - **#28** CopilotPopup: the example it describes (open by default, `labels` placeholder) is not shown ("Not available for ADK JS yet"); `<MainContent />` / `<Suggestions />` never shown.
