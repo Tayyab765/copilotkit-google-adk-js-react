@@ -27,13 +27,13 @@ const rank = (d: PageDefinition) => (DOC_ORDER.indexOf(d.id) + 1 || 999);
 export const PAGES = definePages(([
   {
     id: 'quickstart', name: 'Quickstart', videoName: 'Quickstart',
-    docPath: 'quickstart', route: '',
+    docPath: 'quickstart', route: 'quickstart', // HARNESS: the doc's app/page.tsx is app/quickstart/page.tsx; / is the harness landing page
     ideFile: 'frontend/app/api/copilotkit/[[...slug]]/route.ts', startLine: 1, endLine: 44,
     extraTabs: [
       { filePath: 'frontend/next.config.ts', startLine: 1, endLine: 22 },
       { filePath: 'frontend/app/providers.tsx', startLine: 1, endLine: 11 },
       { filePath: 'frontend/app/layout.tsx', startLine: 1, endLine: 18 },
-      { filePath: 'frontend/app/page.tsx', startLine: 1, endLine: 12 },
+      { filePath: 'frontend/app/quickstart/page.tsx', startLine: 1, endLine: 12 },
     ],
     prompt: 'Can you tell me a joke?',
   },
