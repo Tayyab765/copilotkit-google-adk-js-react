@@ -370,7 +370,7 @@ type Step =
   | { clickSel: string; holdMs?: number }
   | { holdMs: number };
 
-const BASE = process.env.FRONTEND_URL || 'http://localhost:3400';
+const BASE = process.env.FRONTEND_URL || 'http://localhost:3420';
 
 function scripted(steps: Step[]): PageActionHandler {
   return async (page, config, root, ctx) => {

@@ -90,12 +90,12 @@ export const PROJECT: ProjectConfig = {
 
   docBaseUrl: 'https://docs.copilotkit.ai/google-adk-js',
 
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3400',
+  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3420',
   // The ADK JS agents run inside the Next.js runtime: the "backend" is the runtime's info route.
-  backendUrl: process.env.BACKEND_URL || 'http://localhost:3400',
+  backendUrl: process.env.BACKEND_URL || 'http://localhost:3420',
   backendHealthPath: '/api/copilotkit/info',
 
-  frontendStartCmd: './start-all.sh   (cd frontend && npm run dev, port 3400)',
+  frontendStartCmd: './start-all.sh   (cd frontend && npm run dev, port 3420)',
   backendStartCmd: './start-all.sh   (no separate agent server: the agents run in the Next.js runtime)',
 
   demoSuffix: '',
