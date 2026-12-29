@@ -91,8 +91,8 @@ export const PAGES_C: PageDefinition[] = [
   {
     id: 'webmcp', name: 'Browser Agents - WebMCP', videoName: 'WebMcp',
     docPath: 'webmcp', route: 'webmcp',
-    ideFile: 'frontend/app/webmcp/OrderSearch.tsx', startLine: 1, endLine: 21,
-    extraTabs: [f('webmcp/page.tsx', 1, 15), f('webmcp/core-only/webmcp.ts', 1, 19)],
+    ideFile: 'frontend/app/webmcp/OrderSearch.tsx', startLine: 1, endLine: 22,
+    extraTabs: [f('webmcp/page.tsx', 1, 15), f('webmcp/search-orders.ts', 1, 12), f('webmcp/core-only/webmcp.ts', 1, 20)],
     prompt: 'Which of my orders are shipped?',
   },
   {

@@ -1,5 +1,6 @@
 import { CopilotKitCore } from "@copilotkit/core";
 import { z } from "zod";
+import { searchOrders } from "../search-orders"; // ADDED: dummy, never defined on the page
 
 export const copilotkit = new CopilotKitCore({
   tools: [

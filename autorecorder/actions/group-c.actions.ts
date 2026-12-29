@@ -13,6 +13,7 @@ import { runKeyboardSendAction } from './adk-js.actions';
 // A small step list, adapted from the AG2 harness's scripted() helper (adk-js.actions.ts does not export one).
 type Step =
   | { prompt: string } // type into the always-visible chat (CopilotChat) and send
+  | { send: string } // type and send only: the next step waits for UI that is not an assistant message
   | { standardPrompt: string } // the standard take (opens a sidebar chat when the page uses one)
   | { click: string; holdMs?: number } // visible text
   | { clickSel: string; holdMs?: number } // Playwright selector
@@ -25,6 +26,15 @@ function scripted(steps: Step[]): PageActionHandler {
     for (const s of steps) {
       if ('prompt' in s) {
         await runKeyboardSendAction(page, { ...config, prompt: s.prompt }, root, ctx);
+      } else if ('send' in s) {
+        const input = page.locator('textarea:visible').first();
+        await input.waitFor({ state: 'visible', timeout: 60000 });
+        await sleep(2000);
+        await glideClick(page, input);
+        await sleep(300);
+        await page.keyboard.type(s.send, { delay: 45 });
+        await sleep(400);
+        await page.keyboard.press('Enter');
       } else if ('standardPrompt' in s) {
         await runStandardAction(page, { ...config, prompt: s.standardPrompt }, root, ctx);
       } else if ('waitSel' in s) {
@@ -88,11 +98,13 @@ export const ACTIONS_C: Record<string, PageActionHandler> = {
     { holdMs: 8000 },
   ]),
   // useInterrupt (requestInputTool): MeetingPicker renders while the run waits, a slot resumes it.
+  // The picker is not inside an assistant message, so the reply wait does not see it: `send`.
   'human-in-the-loop-interrupt': scripted([
-    { prompt: 'Book a meeting with the design team.' },
+    { send: 'Book a meeting with the design team.' },
     { waitSel: 'button:has-text("Wed 10 AM")', why: 'The useInterrupt MeetingPicker never rendered', timeoutMs: 120000 },
     { clickSel: 'button:has-text("Wed 10 AM")', holdMs: 2000 },
-    { holdMs: 12000 },
+    { waitSel: '[data-testid="copilot-assistant-message"]:has-text("Wed 10 AM")', why: 'The agent never confirmed the picked slot', timeoutMs: 120000 },
+    { holdMs: 8000 },
   ]),
   // Headless interrupts: no chat. "Book call" starts the run, the slot buttons replace it while the
   // agent waits, a slot resumes the run and the "Book call" button comes back.

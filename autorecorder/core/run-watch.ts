@@ -13,6 +13,11 @@
  * (HTTP >= 400 or a failed load = error). Each logs a `step` event: run-started, run-finished,
  * run-error {message}.
  *
+ * Intelligence runtimes answer the run POST at once with JSON (`runId`, `joinToken`) and send the
+ * AG-UI events over a WebSocket. Such a run ends on the socket's RUN_FINISHED / RUN_ERROR with the
+ * same runId, not when the POST finishes. The socket also announces the user's other runs (parallel
+ * probes), so an event with another runId is never counted.
+ *
  * No browser network (React Native emulator demos) or a non-Chromium browser: no runs are ever
  * seen, runState() stays empty and every caller behaves as before (no-op).
  */
@@ -39,11 +44,17 @@ interface Run {
   kind?: 'finished' | 'error';
   message?: string;
   status?: number;
+  /** The response is JSON, not an event stream: its body may hand the run over to a WebSocket. */
+  json?: boolean;
+  /** Set when the events of this run arrive over a WebSocket. */
+  runId?: string;
   tail: string;
 }
 
 interface Watch {
   runs: Map<string, Run>;
+  /** Ends seen on a WebSocket, by runId (one can arrive before the POST body has been read). */
+  socketEnds: Map<string, { kind: 'finished' | 'error'; message?: string }>;
   cdp?: CDPSession;
 }
 
@@ -101,10 +112,35 @@ function scan(run: Run, chunk: string): void {
   if (/"type"\s*:\s*"RUN_(STARTED|FINISHED|ERROR)"/.test(run.tail)) run.tail = '';
 }
 
+/** The runId when a run POST's JSON body hands the run over to a WebSocket, else undefined. */
+export function socketRunId(body: string): string | undefined {
+  try {
+    const j = JSON.parse(body);
+    return typeof j?.runId === 'string' && (j.joinToken || j.realtime) ? j.runId : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The run end a WebSocket text frame carries: `[.., "ag_ui_event", {"type":"RUN_FINISHED","runId":..}]`. */
+export function socketRunEnd(frame: string): { runId: string; kind: 'finished' | 'error'; message?: string } | undefined {
+  if (!/RUN_(FINISHED|ERROR)/.test(frame)) return undefined;
+  try {
+    const j = JSON.parse(frame);
+    const e = Array.isArray(j) && j[3] === 'ag_ui_event' ? j[4] : undefined;
+    if (typeof e?.runId !== 'string' || (e.type !== 'RUN_FINISHED' && e.type !== 'RUN_ERROR')) return undefined;
+    return e.type === 'RUN_ERROR'
+      ? { runId: e.runId, kind: 'error', message: String(e.message ?? 'RUN_ERROR') }
+      : { runId: e.runId, kind: 'finished' };
+  } catch {
+    return undefined;
+  }
+}
+
 /** Start watching a page's run traffic. Safe to call more than once; never throws. */
 export async function startRunWatch(page: Page): Promise<void> {
   if (watches.has(page)) return;
-  const w: Watch = { runs: new Map() };
+  const w: Watch = { runs: new Map(), socketEnds: new Map() };
   watches.set(page, w);
   let cdp: CDPSession;
   try {
@@ -125,6 +161,7 @@ export async function startRunWatch(page: Page): Promise<void> {
     const run = w.runs.get(e.requestId);
     if (!run) return;
     run.status = e.response?.status;
+    run.json = /json/i.test(e.response?.mimeType ?? '');
     // Stream the body as it arrives (Chrome 126+); older Chromium just gets the end events.
     cdp
       .send('Network.streamResourceContent' as never, { requestId: e.requestId } as never)
@@ -139,8 +176,25 @@ export async function startRunWatch(page: Page): Promise<void> {
     const run = w.runs.get(e.requestId);
     if (!run) return;
     if (run.status && run.status >= 400) end(run, 'error', `HTTP ${run.status} ${run.url.replace(/^https?:\/\/[^/]+/, '')}`);
-    else end(run, 'finished');
+    else if (run.isRun && run.json && !run.endedAt) {
+      // Still active until the body says whether the events come over a WebSocket.
+      cdp
+        .send('Network.getResponseBody', { requestId: e.requestId })
+        .then((r) => {
+          run.runId = socketRunId(r.base64Encoded ? Buffer.from(r.body, 'base64').toString('utf8') : r.body);
+          if (!run.runId) return end(run, 'finished');
+          const seen = w.socketEnds.get(run.runId);
+          if (seen) end(run, seen.kind, seen.message);
+        })
+        .catch(() => end(run, 'finished'));
+    } else end(run, 'finished');
     if (!run.isRun) w.runs.delete(e.requestId);
+  });
+  cdp.on('Network.webSocketFrameReceived', (e: any) => {
+    const ev = socketRunEnd(e.response?.payloadData ?? '');
+    if (!ev) return;
+    w.socketEnds.set(ev.runId, ev);
+    for (const run of w.runs.values()) if (run.runId === ev.runId) end(run, ev.kind, ev.message);
   });
   cdp.on('Network.loadingFailed', (e: any) => {
     const run = w.runs.get(e.requestId);

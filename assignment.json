@@ -118,11 +118,9 @@
    "child": false,
    "docPath": "custom-look-and-feel/slots",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [18],
-   "notes": [
-    "Issue: the welcome-screen / assistant-message / disclaimer demo code is empty (\"Not available for ADK JS yet\"); with the page's own slot snippets the agent's reply never renders (4 runs, 2026-12-20: no assistant message within 90 s)"
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -466,9 +464,11 @@
    "child": false,
    "docPath": "generative-ui/a2ui/fixed-schema",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [25],
-   "notes": [],
+   "notes": [
+    "Issue: the catalog, definitions, renderers and the agent's `display_flight` tool are not shown (\"Not available for ADK JS yet\"); the published provider snippet imports `./a2ui/catalog`"
+   ],
    "links": []
   },
   {
@@ -544,7 +544,7 @@
    "status": "❌",
    "findings": [10],
    "notes": [
-    "Issue: the only runtime code is `BuiltInAgent` (wrong framework); \"Add your MCP server to mcpApps.servers\" has no code (\"Not available for ADK JS yet\")"
+    "Issue: the only complete runtime example uses `BuiltInAgent` with an OpenAI model (wrong framework); no ADK JS agent is shown"
    ],
    "links": []
   },
@@ -640,11 +640,9 @@
    "child": false,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [14],
-   "notes": [
-    "Issue: the run ends with nothing rendered on every probe run (4 runs, 2026-12-20); the `AskCard` / `ApproveCard` / `RequestAccessCard` / `lookupUserDepartment` snippets use pieces defined nowhere"
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -671,7 +669,7 @@
    "status": "❌",
    "findings": [15],
    "notes": [
-    "Issue: the only agent code is a Python LangGraph tool (no ADK JS backend)"
+    "Issue: the only agent code is a Python LangGraph tool; no ADK JS agent is shown that raises the approval interrupt or runs the action after approval"
    ],
    "links": []
   },
@@ -683,11 +681,9 @@
    "child": false,
    "docPath": "webmcp",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [16],
-   "notes": [
-    "Issue: `searchOrders` is called in both the `useFrontendTool` and the `CopilotKitCore` snippets and never defined"
-   ],
+   "notes": [],
    "links": []
   },
   {
@@ -698,11 +694,9 @@
    "child": false,
    "docPath": "multi-agent/subagents",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [17],
-   "notes": [
-    "Issue: the supervisor calls `research_agent`, the run ends and no reply or delegation reaches the UI on every probe run (4 runs, 2026-12-20)"
-   ],
+   "status": "✅",
+   "findings": [],
+   "notes": [],
    "links": []
   }
  ]

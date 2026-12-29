@@ -2,6 +2,7 @@
 
 import { useFrontendTool } from "@copilotkit/react-core/v2";
 import { z } from "zod";
+import { searchOrders } from "./search-orders"; // ADDED: dummy, never defined on the page
 
 export function OrderSearch() {
   useFrontendTool({
