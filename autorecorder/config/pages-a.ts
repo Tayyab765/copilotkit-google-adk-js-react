@@ -132,7 +132,7 @@ export const PAGES_A: PageDefinition[] = [
   {
     id: 'headless-threads', name: 'Headless Threads', videoName: 'HeadlessThreads',
     docPath: 'headless-threads', route: 'headless-threads',
-    ideFile: 'frontend/app/api/copilotkit-headless-threads/[[...slug]]/route.ts', startLine: 1, endLine: 62,
+    ideFile: 'frontend/app/api/copilotkit-headless-threads/[[...slug]]/route.ts', startLine: 1, endLine: 67,
     extraTabs: [
       { filePath: 'frontend/app/headless-threads/ThreadSidebar.tsx', startLine: 1, endLine: 38 },
       { filePath: 'frontend/app/headless-threads/App.tsx', startLine: 1, endLine: 17 },

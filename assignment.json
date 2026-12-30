@@ -4,11 +4,11 @@
  "repo": "copilotkit-google-adk-js-react",
  "docBase": "https://docs.copilotkit.ai/google-adk-js/",
  "versions": {
-  "@copilotkit/react-core": "1.93.0",
-  "@copilotkit/runtime": "1.93.0",
-  "@copilotkit/a2ui-renderer": "1.93.0",
+  "@copilotkit/react-core": "1.93.2",
+  "@copilotkit/runtime": "1.93.2",
+  "@copilotkit/a2ui-renderer": "1.93.2",
   "@ag-ui/adk-js": "0.0.1",
-  "@ag-ui/client": "1.0.5",
+  "@ag-ui/client": "1.0.9",
   "@google/adk": "2.7.0",
   "next": "16.5.3",
   "react": "19.3.1"
@@ -39,9 +39,11 @@
    "child": false,
    "docPath": "prebuilt-components/chat",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [26],
-   "notes": [],
+   "notes": [
+    "Issue: the CopilotChat example is empty (\"Not available for ADK JS yet\"). Status set by the owner (2026-12-29)."
+   ],
    "links": []
   },
   {
@@ -52,9 +54,11 @@
    "child": false,
    "docPath": "prebuilt-components/sidebar",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [27],
-   "notes": [],
+   "notes": [
+    "Issue: the CopilotSidebar example is empty (\"Not available for ADK JS yet\"). Status set by the owner (2026-12-29)."
+   ],
    "links": []
   },
   {
@@ -65,9 +69,11 @@
    "child": false,
    "docPath": "prebuilt-components/popup",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [28],
-   "notes": [],
+   "notes": [
+    "Issue: the CopilotPopup example is empty (\"Not available for ADK JS yet\"). Status set by the owner (2026-12-29)."
+   ],
    "links": []
   },
   {
@@ -79,7 +85,7 @@
    "docPath": "prebuilt-components/chat-controls",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [29],
+   "findings": [29, 36],
    "notes": [],
    "links": []
   },
@@ -230,10 +236,10 @@
    "child": false,
    "docPath": "headless-threads",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [6],
    "notes": [
-    "Issue: the `server.ts` snippet calls `verifyAppSession(request)`, never defined or imported"
+    "Now working with a small ADDED `verifyAppSession` helper (2/2 probes, 2026-12-29)."
    ],
    "links": []
   },
