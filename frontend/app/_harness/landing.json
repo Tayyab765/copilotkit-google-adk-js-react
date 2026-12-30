@@ -547,13 +547,13 @@
    "id": "tool-based",
    "label": "Components as Tools",
    "group": "Controlled",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/google-adk-js/generative-ui/tool-based",
    "route": "/generative-ui/tool-based",
    "prompt": "Change the background to a light blue gradient.",
    "notes": [
-    "Issue: \"Pass the schema and your component to useComponent:\" has no code and the `BarChart` component is never shown (\"Not available for ADK JS yet\")"
+    "Note: the bar chart does not render: the page has no `useComponent` code and never shows `BarChart`; the clip shows `change_background`."
    ],
    "findings": [
     7

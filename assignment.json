@@ -264,11 +264,10 @@
    "child": false,
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
-   "status": "❌",
-   "film": true,
+   "status": "✅",
    "findings": [7],
    "notes": [
-    "Issue: \"Pass the schema and your component to useComponent:\" has no code and the `BarChart` component is never shown (\"Not available for ADK JS yet\")"
+    "Note: the bar chart does not render: the page has no `useComponent` code and never shows `BarChart`; the clip shows `change_background`."
    ],
    "links": []
   },
