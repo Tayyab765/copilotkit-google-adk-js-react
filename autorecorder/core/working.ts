@@ -6,14 +6,16 @@ import path from 'node:path';
  * (matched by docPath) has status ✅. A page that is ❌ / ⚠️ / N/A is still built, probed and
  * logged in FINDINGS.md, but it gets no clip. A recorder page with no assignment entry is filmed
  * (with a warning), so a new page is never dropped silently.
+ * `film: true` on an entry is the owner's exception: the page is filmed whatever its status (which stays as it is).
  */
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const norm = (s: string | null | undefined) => (s ?? '').replace(/^\/+|\/+$/g, '').toLowerCase();
 
+/** docPath -> status as the recorder's selection sees it: a `film: true` page counts as ✅. */
 export function pageStatuses(file = path.join(REPO_ROOT, 'assignment.json')): Map<string, string> {
   const out = new Map<string, string>();
   if (!existsSync(file)) return out;
-  for (const p of JSON.parse(readFileSync(file, 'utf8')).pages ?? []) out.set(norm(p.docPath), p.status);
+  for (const p of JSON.parse(readFileSync(file, 'utf8')).pages ?? []) out.set(norm(p.docPath), p.film === true ? '✅' : p.status);
   return out;
 }
 

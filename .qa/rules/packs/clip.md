@@ -2,7 +2,7 @@
 
 Applies to every repo's `autorecorder/` (`cli.ts` → `core/engine.ts` → `actions/*.ts`; config in `config/{pages,project,selectors}.config.ts`; output in `videos/`). Commands per repo: `npm run record[:all|:list|:doctor]`.
 
-Only working pages (status ✅ in `assignment.json`) are filmed. A page that is ❌, ⚠️ or N/A is still built, probed and logged in `FINDINGS.md`; it gets no clip. `core/working.ts` makes the selection, locally and in CI.
+Only working pages (status ✅ in `assignment.json`) are filmed. A page that is ❌, ⚠️ or N/A is still built, probed and logged in `FINDINGS.md`; it gets no clip. `core/working.ts` makes the selection, locally and in CI. One exception, set only on the owner's request: `film: true` on the page's `assignment.json` entry films it whatever its status; the status and findings stay.
 
 ## AUTORECORDER §1. Clips must look hand-recorded
 - Scroll with the real mouse wheel. Move the cursor with the human glide helpers.

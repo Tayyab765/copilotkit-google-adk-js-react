@@ -176,7 +176,7 @@ jobs:
           scope = os.environ.get("SCOPE", "all")
           only_stale = scope != "all"                               # auto with no CopilotKit change
           working_only = os.environ.get("MODE", "record") not in ("probe", "smoke")   # only working pages are filmed; probe and smoke cover every page
-          status = {norm(p.get("docPath")): p.get("status") for p in json.load(open("assignment.json", encoding="utf8"))["pages"]}
+          status = {norm(p.get("docPath")): ("✅" if p.get("film") is True else p.get("status")) for p in json.load(open("assignment.json", encoding="utf8"))["pages"]}
           reach = {norm(p.get("docPath")): ("excluded" if p.get("excluded") else p.get("reachable")) for p in json.load(open("assignment.json", encoding="utf8"))["pages"]}
           # Owner rule (WORKFLOW.md B2): when scope=auto found no CopilotKit change, also film every ✅ page whose
           # newest clip (links[].filmed, YYYY-MM-DD) is missing or 4+ days before today, so working pages stay fresh.
@@ -184,7 +184,7 @@ jobs:
           if only_stale and working_only:
               today = datetime.date.today()
               for p in json.load(open("assignment.json", encoding="utf8"))["pages"]:
-                  if p.get("status") != "✅":
+                  if p.get("status") != "✅" and p.get("film") is not True:   # film: true = the owner's exception
                       continue
                   ds = [l["filmed"] for l in p.get("links", []) if l.get("filmed")]
                   if not ds or (today - datetime.date.fromisoformat(max(ds))).days >= 4:

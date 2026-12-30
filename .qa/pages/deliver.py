@@ -6,7 +6,7 @@
 Clips are reviewed by a person, never by a script or an agent. This tool does not judge a clip: it copies
 the ones the reviewer names (clip ids on the command line, or one per line in a file) and refuses any
 that cannot be delivered:
-  - its page is not reachable, is excluded, or is not ✅ in assignment.json (default: every 1-frameworks/*/*/assignment.json);
+  - its page is not reachable, is excluded, or is not ✅ (nor `film: true`) in assignment.json (default: every 1-frameworks/*/*/assignment.json);
   - `<clip>.webm` (or `.mp4`) is not in one of the --from dirs (not searched recursively; the first dir wins);
   - the take is listed as failed in that dir's RECORD_RESULTS.json.
 
@@ -65,7 +65,7 @@ def main():
             if clip not in approved:
                 continue
             why = None
-            if p['status'] != '✅':
+            if p['status'] != '✅' and p.get('film') is not True:
                 why = f"page status {p['status']}: not delivered"
             elif not src:
                 why = 'not in the --from dirs'

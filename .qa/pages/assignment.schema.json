@@ -123,6 +123,10 @@
        "python-only"
       ]
      },
+     "film": {
+      "type": "boolean",
+      "description": "true = the owner wants this page filmed although its status is not ✅; status and findings stay as they are"
+     },
      "sidebarRoot": {
       "type": "string",
       "description": "docs path whose sidebar lists this page, when it is not the repo's own docs root (e.g. vue/<framework> for a quickstart)"

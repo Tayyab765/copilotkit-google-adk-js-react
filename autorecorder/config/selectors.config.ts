@@ -69,8 +69,9 @@ export const SELECTORS: SelectorContract = {
   // Bare `input` excludes file/hidden inputs: the engine waits for the FIRST match to be
   // visible, and attachment-enabled chats (css, headless-ui) render a display:none
   // <input type="file"> before the textarea, so the wait could never succeed there.
+  // "Book call": Headless Interrupts mounts no chat, its panel button is what makes the page drivable.
   chatReady:
-    'textarea, input[type="text"], input:not([type="file"]):not([type="hidden"]), [contenteditable="true"], .copilotKitChat, [class*="copilotKit"]',
+    'button:has-text("Book call"), textarea, input[type="text"], input:not([type="file"]):not([type="hidden"]), [contenteditable="true"], .copilotKitChat, [class*="copilotKit"]',
 
   docContentReady: 'h1, article, main, [class*="content"], pre',
 

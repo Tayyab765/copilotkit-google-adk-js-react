@@ -24,9 +24,10 @@ One file per repo: the single record per doc page. Formal schema: [assignment.sc
 | `reachable` | `sidebar` / `in-content` (linked from page content) / `none`. `none` pages are not tested or filmed. |
 | `excluded` | Optional reason string: the owner took the page out of scope. Not filmed. |
 | `status` | `✅` `⚠️` `❌` (QA-RULES §8), `N/A` (not tested, a note says why), `–` (a parent row), `python-only`. |
+| `film` | Optional. `true` = the owner wants this page filmed although it is not ✅. Status and findings stay. Set only on the owner's request. |
 | `findings` | `FINDINGS.md` numbers. Required on every ❌/⚠️ page. |
 | `notes` | One short line each. |
-| `links[]` | The page's clips. **Only a ✅ page has any.** `clip` is the file stem in `3-output/<date>/deliver/` (copied there by `deliver.py` once a person has watched and approved the clip). `loom` stays `null` until the owner uploads the clip by hand and the link is pasted in. `filmed` (`YYYY-MM-DD`): with `scope=auto` and no CopilotKit change, CI re-films a working page whose newest `filmed` is missing or 4+ days old. |
+| `links[]` | The page's clips. **Only a ✅ or `film: true` page has any.** `clip` is the file stem in `3-output/<date>/deliver/` (copied there by `deliver.py` once a person has watched and approved the clip). `loom` stays `null` until the owner uploads the clip by hand and the link is pasted in. `filmed` (`YYYY-MM-DD`): with `scope=auto` and no CopilotKit change, CI re-films a working page whose newest `filmed` is missing or 4+ days old. |
 | `quickstartBlocked` (top level) | One line: why the quickstart gives no working setup (QA-RULES §8b). |
 
-`python 2-shared/qa-kit/doctor.py` fails when a page that is not ✅ has a clip, or a ❌/⚠️ page has no finding number.
+`python 2-shared/qa-kit/doctor.py` fails when a page that is neither ✅ nor `film: true` has a clip, or a ❌/⚠️ page has no finding number.

@@ -60,12 +60,14 @@
    "id": "prebuilt-chat",
    "label": "CopilotChat",
    "group": "Prebuilt Components",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/google-adk-js/prebuilt-components/chat",
    "route": "/agentic-chat",
    "prompt": "Tell me a joke about developers.",
-   "notes": [],
+   "notes": [
+    "Issue: the CopilotChat example is empty (\"Not available for ADK JS yet\"). Status set by the owner (2026-12-29)."
+   ],
    "findings": [
     26
    ],
@@ -86,12 +88,14 @@
    "id": "prebuilt-sidebar",
    "label": "CopilotSidebar",
    "group": "Prebuilt Components",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/google-adk-js/prebuilt-components/sidebar",
    "route": "/prebuilt-sidebar",
    "prompt": "Say hi!",
-   "notes": [],
+   "notes": [
+    "Issue: the CopilotSidebar example is empty (\"Not available for ADK JS yet\"). Status set by the owner (2026-12-29)."
+   ],
    "findings": [
     27
    ],
@@ -112,12 +116,14 @@
    "id": "prebuilt-popup",
    "label": "CopilotPopup",
    "group": "Prebuilt Components",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/google-adk-js/prebuilt-components/popup",
    "route": "/prebuilt-popup",
    "prompt": "Say hi from the popup!",
-   "notes": [],
+   "notes": [
+    "Issue: the CopilotPopup example is empty (\"Not available for ADK JS yet\"). Status set by the owner (2026-12-29)."
+   ],
    "findings": [
     28
    ],
@@ -145,7 +151,8 @@
    "prompt": "Give me a link to the React docs and a short heading.",
    "notes": [],
    "findings": [
-    29
+    29,
+    36
    ],
    "files": [
     {
@@ -471,13 +478,13 @@
    "id": "headless-threads",
    "label": "Headless Threads",
    "group": "Threads",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/google-adk-js/headless-threads",
    "route": "/headless-threads",
    "prompt": "Say hi in five words.",
    "notes": [
-    "Issue: the `server.ts` snippet calls `verifyAppSession(request)`, never defined or imported"
+    "Now working with a small ADDED `verifyAppSession` helper (2/2 probes, 2026-12-29)."
    ],
    "findings": [
     6
@@ -486,7 +493,7 @@
     {
      "path": "frontend/app/api/copilotkit-headless-threads/[[...slug]]/route.ts",
      "startLine": 1,
-     "endLine": 62
+     "endLine": 67
     },
     {
      "path": "frontend/app/headless-threads/ThreadSidebar.tsx",
@@ -1467,13 +1474,13 @@
    "id": "governed-actions",
    "label": "Governed Action Approval UI",
    "group": "Human-in-the-loop",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/google-adk-js/human-in-the-loop/governed-actions",
    "route": "/human-in-the-loop/governed-actions",
    "prompt": "Send an email to bob@example.com saying the invoice is paid.",
    "notes": [
-    "Issue: the only agent code is a Python LangGraph tool; no ADK JS agent is shown that raises the approval interrupt or runs the action after approval"
+    "Note: the only agent shown is LangGraph Python (interrupt path); recorded with the useHumanInTheLoop path on the quickstart agent."
    ],
    "findings": [
     15

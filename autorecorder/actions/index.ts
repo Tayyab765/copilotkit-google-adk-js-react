@@ -29,7 +29,9 @@ export async function executePageAction(
   rootPath: string,
   ctx: ActionContext,
 ): Promise<void> {
-  if (!config.docOnly) await waitForPageReady(page, { label: config.id });
+  // Headless Interrupts mounts no chat: its own "Book call" button is the control to wait for, not a chat input.
+  const inputSelector = config.id === 'headless-interrupts' ? 'button' : undefined;
+  if (!config.docOnly) await waitForPageReady(page, { label: config.id, inputSelector });
 
   const handler = ACTION_MAP[config.id] ?? runStandardAction;
   await handler(page, config, rootPath, ctx);
